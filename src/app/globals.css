@@ -1,41 +1,82 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-900: #050816;
-  --color-navy-800: #0A0E27;
+  --color-navy-950: #020617;
+  --color-navy-900: #060B18;
+  --color-navy-850: #0A1128;
+  --color-navy-800: #0E172F;
+  --color-navy-700: #1E293B;
+  
   --color-sui-blue: #4DA2FF;
-  --color-sui-blue-light: #6FBFFF;
+  --color-sui-blue-light: #70B8FF;
+  --color-sui-blue-dark: #2060E6;
   --color-sui-cyan: #00D4FF;
-  --color-sui-purple: #8B5CF6;
-  --color-sui-purple-light: #A78BFA;
-  --color-electric-blue: #00F0FF;
-  --color-text-gray: #9CA3AF;
-  --color-text-gray-light: #B4B4B4;
+  --color-sui-teal: #22D3EE;
+  --color-sui-purple: #818CF8;
+  --color-electric-blue: #38BDF8;
+  --color-text-gray: #94A3B8;
+  --color-text-gray-light: #CBD5E1;
 
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }
 
 :root {
-  --background: #050816;
-  --foreground: #ffffff;
+  --background: #040817;
+  --foreground: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060B18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4DA2FF;
 }
 
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-sui-blue via-sui-cyan to-electric-blue;
   }
-  
-  .glass-card {
-    @apply bg-navy-800/50 backdrop-blur-lg border border-white/10;
+
+  .text-gradient-subtle {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400;
   }
   
+  .glass-card {
+    @apply bg-navy-900/60 backdrop-blur-xl border border-sky-500/15 shadow-xl shadow-black/40;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:border-sky-400/40 hover:shadow-2xl hover:shadow-sui-blue/10 hover:-translate-y-1;
+  }
+
+  .sui-glow {
+    box-shadow: 0 0 50px -10px rgba(77, 162, 255, 0.25);
+  }
+
+  .sui-glow-cyan {
+    box-shadow: 0 0 40px -10px rgba(0, 212, 255, 0.3);
+  }
+
   .animate-blink {
     animation: blink 1s step-end infinite;
   }
@@ -44,4 +85,13 @@ body {
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }

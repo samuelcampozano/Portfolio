@@ -1,146 +1,133 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar, ChevronRight } from 'lucide-react';
+import { Calendar, MapPin, CheckCircle2, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
-
-const experiences = [
-  {
-    id: 1,
-    role: "Blockchain Founder & Developer",
-    company: "SuiLoyal",
-    period: "Aug 2025 - Present",
-    description: "Leading the development of a decentralized loyalty platform on the Sui blockchain.",
-    details: [
-      "Architecting Move smart contracts for secure tokenized loyalty rewards.",
-      "Implementing zkLogin for seamless Web2-style user onboarding.",
-      "Targeting a $24B+ market opportunity with scalable Web3 solutions.",
-      "Achieved 120K+ TPS capability in stress tests."
-    ]
-  },
-  {
-    id: 2,
-    role: "Data Science Intern",
-    company: "Institute of Neurosciences",
-    period: "Jan 2025 - Aug 2025",
-    description: "Developed NeuroRiskLogic, an AI predictive system for clinical data analysis.",
-    details: [
-      "Built ETL pipelines to process complex clinical datasets.",
-      "Developed REST API architecture using FastAPI for model serving.",
-      "Implemented MLOps practices for model versioning and deployment.",
-      "Achieved 97% accuracy in risk prediction models."
-    ]
-  },
-  {
-    id: 3,
-    role: "IT Infrastructure Analyst",
-    company: "Kontiki S.A.",
-    period: "Sep 2024 - Dec 2024",
-    description: "Analyzed and optimized corporate IT infrastructure and systems configuration.",
-    details: [
-      "Conducted comprehensive analysis of existing IT infrastructure.",
-      "Optimized system configurations for improved performance.",
-      "Assisted in network security audits and implementation."
-    ]
-  },
-  {
-    id: 4,
-    role: "Thesis Researcher",
-    company: "Academic Project",
-    period: "2024 - Present",
-    description: "Researching educational data mining to detect socioeconomic barriers.",
-    details: [
-      "Applying advanced data mining techniques to educational datasets.",
-      "Using Python and scikit-learn to identify patterns in student performance.",
-      "Developing models to detect and address socioeconomic barriers in education."
-    ]
-  }
-];
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Experience() {
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const { t } = useLanguage();
+  const [expandedIds, setExpandedIds] = useState<string[]>(["manacripex", "instituto-neurociencias", "suiloyal"]);
+
+  const toggleExpand = (id: string) => {
+    setExpandedIds(prev => 
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+    );
+  };
 
   return (
-    <section id="experience" className="py-20 relative">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Professional <span className="text-gradient">Journey</span>
+    <section id="experience" className="py-24 relative overflow-hidden bg-navy-950/40">
+      {/* Subtle Glow Backdrop */}
+      <div className="absolute top-1/3 right-0 w-80 h-80 bg-sui-cyan/5 rounded-full blur-[140px] pointer-events-none -z-10" />
+
+      <div className="container mx-auto px-4 md:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="text-xs font-mono text-sui-cyan tracking-widest uppercase bg-sui-cyan/10 px-3.5 py-1.5 rounded-full border border-sui-cyan/20 inline-block mb-3">
+            {t.experience.sectionTag}
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
+            {t.experience.title} <span className="text-gradient">{t.experience.titleHighlight}</span>
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            A timeline of my contributions to innovative projects and organizations.
+          <p className="text-slate-400 text-sm md:text-base">
+            {t.experience.subtitle}
           </p>
-        </motion.div>
+        </div>
 
+        {/* Timeline Container */}
         <div className="relative max-w-4xl mx-auto">
-          {/* Vertical Line */}
-          <div className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-sui-blue via-sui-purple to-transparent opacity-30" />
+          {/* Vertical Connecting Line */}
+          <div className="absolute left-4 md:left-8 top-3 bottom-8 w-0.5 bg-gradient-to-b from-sui-blue via-sui-cyan to-sui-purple/20" />
 
-          <div className="space-y-12">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`relative flex flex-col md:flex-row gap-8 ${
-                  index % 2 === 0 ? 'md:flex-row-reverse' : ''
-                }`}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-[-8px] md:left-1/2 md:-translate-x-1/2 top-0 w-4 h-4 rounded-full bg-navy-900 border-2 border-sui-cyan z-10 shadow-[0_0_10px_rgba(0,212,255,0.5)]" />
+          <div className="space-y-8">
+            {t.experience.items.map((exp, index) => {
+              const isExpanded = expandedIds.includes(exp.id);
 
-                {/* Content Card */}
-                <div className="md:w-1/2 pl-8 md:pl-0">
+              return (
+                <motion.div
+                  key={exp.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.08 }}
+                  className="relative pl-12 md:pl-20"
+                >
+                  {/* Glowing Node Dot */}
+                  <div className="absolute left-2.5 md:left-6.5 top-5 -translate-x-1/2 w-4 h-4 rounded-full bg-navy-950 border-2 border-sui-cyan shadow-[0_0_12px_rgba(0,212,255,0.7)] z-10" />
+
+                  {/* Experience Card */}
                   <div 
-                    className={`glass-card p-6 rounded-xl cursor-pointer transition-all duration-300 hover:border-sui-blue/50 ${
-                      index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'
-                    }`}
-                    onClick={() => setExpandedId(expandedId === exp.id ? null : exp.id)}
+                    className="glass-card glass-card-hover rounded-2xl p-6 md:p-8 border border-sky-500/15 bg-navy-900/70 transition-all duration-300"
                   >
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                      <ChevronRight 
-                        className={`text-sui-cyan transition-transform duration-300 ${
-                          expandedId === exp.id ? 'rotate-90' : ''
-                        }`} 
-                      />
-                    </div>
-                    
-                    <div className="flex items-center gap-2 text-sui-blue mb-4 font-mono text-sm">
-                      <Briefcase size={14} />
-                      <span>{exp.company}</span>
-                      <span className="mx-2">•</span>
-                      <Calendar size={14} />
-                      <span>{exp.period}</span>
-                    </div>
-
-                    <p className="text-gray-300 mb-4">{exp.description}</p>
-
-                    <motion.div
-                      initial={false}
-                      animate={{ height: expandedId === exp.id ? 'auto' : 0, opacity: expandedId === exp.id ? 1 : 0 }}
-                      className="overflow-hidden"
+                    <div 
+                      className="cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-sky-500/10"
+                      onClick={() => toggleExpand(exp.id)}
                     >
-                      <ul className="space-y-2 mt-4 border-t border-white/10 pt-4">
-                        {exp.details.map((detail, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-400">
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sui-purple flex-shrink-0" />
-                            {detail}
-                          </li>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <h3 className="text-lg md:text-xl font-bold text-white tracking-tight">
+                            {exp.role}
+                          </h3>
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-sui-blue/15 text-sui-cyan border border-sui-blue/30">
+                            {exp.type}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs md:text-sm text-slate-300 font-mono">
+                          <span className="font-semibold text-sui-blue">{exp.company}</span>
+                          <span className="flex items-center gap-1 text-slate-400">
+                            <MapPin size={13} /> {exp.location}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between md:justify-end gap-3 text-xs font-mono text-slate-400">
+                        <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-950 border border-white/5">
+                          <Calendar size={13} className="text-sui-cyan" />
+                          <span>{exp.period}</span>
+                        </span>
+                        <ChevronDown 
+                          size={18} 
+                          className={`text-sui-cyan transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}
+                        />
+                      </div>
+                    </div>
+
+                    <p className="text-sm md:text-base text-slate-300 mt-4 leading-relaxed font-light">
+                      {exp.description}
+                    </p>
+
+                    {/* Detailed Highlights */}
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        transition={{ duration: 0.3 }}
+                        className="mt-5 pt-4 border-t border-white/5 space-y-2.5"
+                      >
+                        {exp.highlights.map((highlight, hIdx) => (
+                          <div key={hIdx} className="flex items-start gap-2.5 text-xs md:text-sm text-slate-300 leading-relaxed">
+                            <CheckCircle2 size={15} className="text-sui-cyan mt-0.5 shrink-0" />
+                            <span>{highlight}</span>
+                          </div>
                         ))}
-                      </ul>
-                    </motion.div>
+
+                        {/* Tech Stack Chips */}
+                        <div className="flex flex-wrap gap-1.5 pt-4">
+                          {exp.skills.map((skill, sIdx) => (
+                            <span
+                              key={sIdx}
+                              className="px-2.5 py-1 text-xs font-mono rounded-md bg-navy-950 text-slate-300 border border-sky-500/20"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
