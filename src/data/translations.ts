@@ -188,18 +188,19 @@ export const translations: Record<Language, TranslationContent> = {
       resumeBtn: "CV",
     },
     hero: {
-      badge: "Sui & Web3 Builder • AI Specialist",
+      badge: "Sui & Web3 Builder • Systems & AI Architect",
       greeting: "Hello, I am",
       name: "Samuel S. Campozano López",
       title: "Lead Software Engineer • Software Architect • AI & Blockchain Specialist",
       roles: [
         "Lead Software Engineer",
         "Software Architect",
+        "Go & Systems Developer",
         "AI & Blockchain Specialist",
         "Sui Move & Web3 Developer",
         "MLOps & Data Scientist"
       ],
-      bio: "Designing and engineering mission-critical systems: from enterprise ERPs in Go and clinical AI pipelines in Python, to decentralized protocols on Sui and Arbitrum.",
+      bio: "Designing and engineering mission-critical systems: from industrial IoT telemetries & enterprise ERPs in Go, to clinical AI pipelines in Python and decentralized protocols on Sui and Arbitrum.",
       viewProjects: "Explore Projects",
       downloadCV: "Download CV (EN)",
       contactMe: "Get in Touch",
@@ -212,7 +213,7 @@ export const translations: Record<Language, TranslationContent> = {
       title: "Engineering Scalable Intelligence &",
       titleHighlight: "Decentralized Systems",
       p1: "I am a Lead Software Engineer and Software Architect specializing in Artificial Intelligence and Blockchain technologies, currently pursuing a Master's Degree in Artificial Intelligence at Universidad Internacional de Valencia (VIU).",
-      p2: "At Manacripex Cía. Ltda., I architected and built 95% of an enterprise-grade ERP in Go, PostgreSQL, and React from the ground up, successfully replacing legacy infrastructure across industrial processing facilities. In bioinformatics, I designed NeuroRiskLogic, integrating clinical ML models with MLOps pipelines and explainable AI (XAI).",
+      p2: "At Manacripex Cía. Ltda., I architected and built 95% of an enterprise-grade ERP in Go, PostgreSQL, and React from the ground up, successfully replacing legacy infrastructure across industrial processing facilities. In open source, I engineer specialized Go libraries ranging from electronic invoicing & cryptography to industrial Modbus TCP telemetry for solar inverters.",
       p3: "As a Web3 pioneer on the Sui blockchain, I architect resource-oriented Move smart contracts and decentralized applications leveraging zkLogin, Walrus decentralized storage, and Arbitrum Stylus Rust WASM.",
       stats: {
         stat1: { value: "95%", label: "Core ERP Built", sub: "Go, Postgres & React from scratch" },
@@ -403,7 +404,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionTag: "PORTFOLIO & OPEN SOURCE",
       title: "Featured",
       titleHighlight: "Engineering Projects",
-      subtitle: "Open-source packages, hackathon dApps on Sui & Arbitrum, and production AI platforms.",
+      subtitle: "Open-source Go packages, industrial IoT protocols, hackathon dApps on Sui & Arbitrum, and production AI platforms.",
       filterAll: "All Projects",
       filterWeb3: "Sui & Web3",
       filterAI: "AI & ML",
@@ -413,6 +414,21 @@ export const translations: Record<Language, TranslationContent> = {
       sourceCode: "Source Code",
       packageRegistry: "pkg.go.dev",
       items: [
+        {
+          id: "sma-modbus-go",
+          title: "sma-modbus-go",
+          category: "Industrial IoT & Go Library",
+          categoryKey: "backend",
+          tagline: "Industrial Modbus TCP Go Client & Real-Time SSE Telemetry Daemon for SMA Solar Inverters",
+          description: "Engineered a production-ready Go library and real-time Server-Sent Events (SSE) streaming daemon for SMA Data Manager M (ennexOS) and photovoltaic inverters over Modbus TCP. Features Big-Endian word decoding (S32/U32/U64), sentinel/NaN error filtering, and automatic gateway Unit ID routing.",
+          stats: ["Modbus TCP Protocol", "Realtime SSE Stream", "S32/U32/U64 Decoders", "SMA Gateway Routing"],
+          tech: ["Go (Golang)", "Modbus TCP", "Industrial IoT", "Server-Sent Events (SSE)", "Hardware Telemetry", "REST API"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/sma-modbus-go",
+            github: "https://github.com/samuelcampozano/sma-modbus-go"
+          },
+          featured: true
+        },
         {
           id: "sri-ec",
           title: "sri-ec",
@@ -494,7 +510,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionTag: "TECHNICAL TOOLKIT",
       title: "Skills & Technical",
       titleHighlight: "Competencies",
-      subtitle: "A battle-tested stack spanning systems programming, applied AI, decentralized protocols, and scalable cloud infrastructure.",
+      subtitle: "A battle-tested stack spanning systems programming, industrial IoT, applied AI, decentralized protocols, and scalable cloud infrastructure.",
       categories: [
         {
           title: "Data Science & AI / ML",
@@ -516,12 +532,13 @@ export const translations: Record<Language, TranslationContent> = {
           ]
         },
         {
-          title: "Backend & Systems Engineering",
+          title: "Backend, Systems & Industrial IoT",
           icon: "Server",
           skills: [
-            "Go (Golang)", "Python (FastAPI, Flask)", "Node.js (Express)", "RESTful APIs",
-            "JWT Authentication", "OAuth2", "PKCS#12 & Cryptography", "XAdES-BES XML DSig",
-            "SOAP Web Services", "Microservices Architecture"
+            "Go (Golang)", "Modbus TCP Protocol", "Industrial IoT & SCADA", "Server-Sent Events (SSE)",
+            "Python (FastAPI, Flask)", "Node.js (Express)", "RESTful APIs", "JWT Authentication",
+            "OAuth2", "PKCS#12 & Cryptography", "XAdES-BES XML DSig", "SOAP Web Services",
+            "Microservices Architecture"
           ]
         },
         {
@@ -554,7 +571,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionTag: "LET'S COLLABORATE",
       title: "Let's Build Something",
       titleHighlight: "Extraordinary",
-      subtitle: "Interested in collaborating on AI systems, Sui/Web3 decentralized applications, or enterprise software architecture? Reach out today.",
+      subtitle: "Interested in collaborating on industrial IoT systems, AI platforms, Sui/Web3 decentralized applications, or enterprise software architecture? Reach out today.",
       infoTitle: "Direct Channels",
       emailLabel: "Email Address",
       phoneLabel: "Phone / WhatsApp",
@@ -566,7 +583,7 @@ export const translations: Record<Language, TranslationContent> = {
         emailLabel: "Your Email",
         emailPlaceholder: "john@example.com",
         subjectLabel: "Subject",
-        subjectPlaceholder: "Web3 Protocol Architecture / AI Project",
+        subjectPlaceholder: "Industrial IoT / Web3 Architecture / AI Project",
         messageLabel: "Message",
         messagePlaceholder: "Describe your project, goals, or inquiry...",
         submitBtn: "Send Message",
@@ -597,18 +614,19 @@ export const translations: Record<Language, TranslationContent> = {
       resumeBtn: "CV",
     },
     hero: {
-      badge: "Constructor Sui & Web3 • Especialista en IA",
+      badge: "Constructor Sui & Web3 • Arquitecto de Sistemas & IA",
       greeting: "Hola, soy",
       name: "Samuel S. Campozano López",
       title: "Lead Software Engineer • Arquitecto de Software • Especialista en IA & Blockchain",
       roles: [
         "Lead Software Engineer",
         "Arquitecto de Software",
+        "Desarrollador en Go & Sistemas",
         "Especialista en IA & Blockchain",
         "Desarrollador Sui Move & Web3",
         "Científico de Datos & MLOps"
       ],
-      bio: "Diseñando y desarrollando sistemas de misión crítica: desde ERPs corporativos en Go y pipelines de IA clínica en Python, hasta protocolos descentralizados en Sui y Arbitrum.",
+      bio: "Diseñando y desarrollando sistemas de misión crítica: desde telemetría IoT industrial y ERPs en Go, hasta pipelines de IA clínica en Python y protocolos descentralizados en Sui y Arbitrum.",
       viewProjects: "Ver Proyectos",
       downloadCV: "Descargar CV (ES)",
       contactMe: "Contáctame",
@@ -621,7 +639,7 @@ export const translations: Record<Language, TranslationContent> = {
       title: "Ingeniería de Inteligencia Escalable &",
       titleHighlight: "Sistemas Descentralizados",
       p1: "Soy Lead Software Engineer y Arquitecto de Software especializado en Inteligencia Artificial y tecnologías Blockchain, actualmente cursando una Maestría en Inteligencia Artificial en la Universidad Internacional de Valencia (VIU).",
-      p2: "En Manacripex Cía. Ltda., lideré el diseño arquitectónico e implementé el 95% de un ERP corporativo en Go, PostgreSQL y React desde cero, reemplazando con éxito el software contable y operativo legacy en plantas de procesamiento industrial. En bioinformática, diseñé NeuroRiskLogic, integrando modelos clínicos con pipelines MLOps y explicabilidad de IA (XAI).",
+      p2: "En Manacripex Cía. Ltda., lideré el diseño arquitectónico e implementé el 95% de un ERP corporativo en Go, PostgreSQL y React desde cero, reemplazando con éxito el software contable y operativo legacy en plantas de procesamiento industrial. En código abierto, desarrollo librerías especializadas en Go que van desde facturación electrónica y criptografía hasta telemetría Modbus TCP industrial para inversores solares.",
       p3: "Como pionero Web3 en la red Sui, desarrollo contratos inteligentes orientados a recursos en el lenguaje Move y dApps que aprovechan zkLogin, almacenamiento descentralizado Walrus y Arbitrum Stylus Rust WASM.",
       stats: {
         stat1: { value: "95%", label: "Núcleo ERP Creado", sub: "Go, Postgres y React desde cero" },
@@ -812,7 +830,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionTag: "PORTAFOLIO & CÓDIGO ABIERTO",
       title: "Proyectos",
       titleHighlight: "Destacados",
-      subtitle: "Librerías de código abierto, dApps de hackathons en Sui y Arbitrum, y plataformas de IA en producción.",
+      subtitle: "Librerías de código abierto en Go, protocolos de IoT industrial, dApps en Sui y Arbitrum, y plataformas de IA en producción.",
       filterAll: "Todos",
       filterWeb3: "Sui & Web3",
       filterAI: "IA & ML",
@@ -822,6 +840,21 @@ export const translations: Record<Language, TranslationContent> = {
       sourceCode: "Código Fuente",
       packageRegistry: "pkg.go.dev",
       items: [
+        {
+          id: "sma-modbus-go",
+          title: "sma-modbus-go",
+          category: "IoT Industrial & Librería en Go",
+          categoryKey: "backend",
+          tagline: "Cliente Modbus TCP en Go y Demonio SSE en Tiempo Real para Inversores Solares SMA",
+          description: "Desarrollé una librería en Go y demonio de streaming en tiempo real (Server-Sent Events) de grado industrial para SMA Data Manager M (ennexOS) e inversores fotovoltaicos sobre Modbus TCP. Incluye decodificación Big-Endian (S32/U32/U64), filtrado de centinelas/NaN y enrutamiento por Unit ID.",
+          stats: ["Protocolo Modbus TCP", "Streaming SSE en Vivo", "Decodificador S32/U32/U64", "Enrutamiento SMA"],
+          tech: ["Go (Golang)", "Modbus TCP", "IoT Industrial", "Server-Sent Events (SSE)", "Telemetría Hardware", "API REST"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/sma-modbus-go",
+            github: "https://github.com/samuelcampozano/sma-modbus-go"
+          },
+          featured: true
+        },
         {
           id: "sri-ec",
           title: "sri-ec",
@@ -854,21 +887,6 @@ export const translations: Record<Language, TranslationContent> = {
           featured: true
         },
         {
-          id: "deepurge",
-          title: "DeepUrge AutoClean Agent",
-          category: "Agente Autónomo & Web3",
-          categoryKey: "web3",
-          tagline: "Agente Autónomo de Organización de Archivos y Auditoría Inmutable en Walrus sobre Sui",
-          event: "Sui Overflow Hackathon 2026",
-          description: "Desarrollé un agente de escritorio autónomo para Windows que categoriza y organiza archivos locales, registrando auditorías inmutables en el almacenamiento descentralizado Walrus sobre la red Sui.",
-          stats: ["Agente Autónomo", "Auditorías Walrus", "Integración Sui", "Automatización Desktop"],
-          tech: ["Python", "Protocolo Walrus", "Red Sui", "Automatización", "Criptografía"],
-          links: {
-            github: "https://github.com/samuelcampozano/deepurge-autoclean-agent"
-          },
-          featured: false
-        },
-        {
           id: "lexius-pay",
           title: "Lexius Pay",
           category: "Protocolo de Custodia P2P & Mediación IA",
@@ -882,6 +900,21 @@ export const translations: Record<Language, TranslationContent> = {
             github: "https://github.com/samuelcampozano/lexius-pay"
           },
           featured: true
+        },
+        {
+          id: "deepurge",
+          title: "DeepUrge AutoClean Agent",
+          category: "Agente Autónomo & Web3",
+          categoryKey: "web3",
+          tagline: "Agente Autónomo de Organización de Archivos y Auditoría Inmutable en Walrus sobre Sui",
+          event: "Sui Overflow Hackathon 2026",
+          description: "Desarrollé un agente de escritorio autónomo para Windows que categoriza y organiza archivos locales, registrando auditorías inmutables en el almacenamiento descentralizado Walrus sobre la red Sui.",
+          stats: ["Agente Autónomo", "Auditorías Walrus", "Integración Sui", "Automatización Desktop"],
+          tech: ["Python", "Protocolo Walrus", "Red Sui", "Automatización", "Criptografía"],
+          links: {
+            github: "https://github.com/samuelcampozano/deepurge-autoclean-agent"
+          },
+          featured: false
         },
         {
           id: "neuro-risk-logic",
@@ -903,7 +936,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionTag: "ARSENAL TÉCNICO",
       title: "Destrezas &",
       titleHighlight: "Habilidades Técnicas",
-      subtitle: "Un conjunto de herramientas de alto rendimiento que abarca programación de sistemas, IA aplicada, protocolos descentralizados e infraestructura en la nube.",
+      subtitle: "Un conjunto de herramientas de alto rendimiento que abarca programación de sistemas, IoT industrial, IA aplicada, protocolos descentralizados e infraestructura en la nube.",
       categories: [
         {
           title: "Ciencia de Datos & IA / ML",
@@ -925,12 +958,13 @@ export const translations: Record<Language, TranslationContent> = {
           ]
         },
         {
-          title: "Backend & Ingeniería de Sistemas",
+          title: "Backend, Sistemas & IoT Industrial",
           icon: "Server",
           skills: [
-            "Go (Golang)", "Python (FastAPI, Flask)", "Node.js (Express)", "APIs RESTful",
-            "Autenticación JWT", "OAuth2", "PKCS#12 & Criptografía", "Firma XAdES-BES XML DSig",
-            "Servicios Web SOAP", "Arquitectura de Microservicios"
+            "Go (Golang)", "Protocolo Modbus TCP", "IoT Industrial & SCADA", "Server-Sent Events (SSE)",
+            "Python (FastAPI, Flask)", "Node.js (Express)", "APIs RESTful", "Autenticación JWT",
+            "OAuth2", "PKCS#12 & Criptografía", "Firma XAdES-BES XML DSig", "Servicios Web SOAP",
+            "Arquitectura de Microservicios"
           ]
         },
         {
@@ -963,7 +997,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionTag: "COLABOREMOS",
       title: "Construyamos Algo",
       titleHighlight: "Extraordinario",
-      subtitle: "¿Interesado en colaborar en sistemas de Inteligencia Artificial, aplicaciones descentralizadas en Sui/Web3 o arquitectura de software empresarial? Hablemos.",
+      subtitle: "¿Interesado en colaborar en sistemas de IoT industrial, plataformas de IA, aplicaciones descentralizadas en Sui/Web3 o arquitectura de software empresarial? Hablemos.",
       infoTitle: "Canales Directos",
       emailLabel: "Correo Electrónico",
       phoneLabel: "Teléfono / WhatsApp",
@@ -975,7 +1009,7 @@ export const translations: Record<Language, TranslationContent> = {
         emailLabel: "Tu Correo Electrónico",
         emailPlaceholder: "juan@ejemplo.com",
         subjectLabel: "Asunto",
-        subjectPlaceholder: "Arquitectura de Protocolo Web3 / Proyecto IA",
+        subjectPlaceholder: "IoT Industrial / Arquitectura Web3 / Proyecto IA",
         messageLabel: "Mensaje",
         messagePlaceholder: "Cuéntame sobre tu proyecto, objetivos o consulta...",
         submitBtn: "Enviar Mensaje",
