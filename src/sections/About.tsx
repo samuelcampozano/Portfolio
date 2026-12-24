@@ -1,15 +1,17 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { 
-  Activity, 
-  Server, 
-  Zap, 
-  Cpu, 
-  FileText, 
-  ShieldCheck, 
-  Sparkles, 
-  Globe
+import {
+  Activity,
+  Award,
+  Cpu,
+  FileText,
+  Globe,
+  Package,
+  Quote,
+  Server,
+  ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
@@ -31,10 +33,10 @@ export default function About() {
   };
 
   const statIcons = [
-    <Server key="1" className="text-sui-blue" size={22} />,
-    <Activity key="2" className="text-sui-cyan" size={22} />,
-    <Zap key="3" className="text-sui-teal" size={22} />,
-    <Globe key="4" className="text-sui-purple" size={22} />
+    <Award key="1" className="text-amber-300" size={22} />,
+    <Server key="2" className="text-sui-blue" size={22} />,
+    <Package key="3" className="text-sui-cyan" size={22} />,
+    <Activity key="4" className="text-sui-teal" size={22} />,
   ];
 
   return (
@@ -53,7 +55,7 @@ export default function About() {
           </h2>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 items-center mb-16">
+        <div className="grid lg:grid-cols-12 gap-12 items-center mb-14">
           {/* Profile Image & Quick Summary Column */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -63,22 +65,21 @@ export default function About() {
             className="lg:col-span-5 flex flex-col items-center"
           >
             <div className="relative group w-full max-w-sm">
-              {/* Sui Electric Gradient Glow */}
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-sui-blue via-sui-cyan to-sui-purple rounded-3xl blur-md opacity-40 group-hover:opacity-75 transition duration-700"></div>
-              
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-navy-900 border border-sky-500/30 shadow-2xl">
-                <Image 
-                  src="/profile.jpg" 
-                  alt="Samuel S. Campozano López" 
-                  fill 
+              <div className="absolute -inset-1.5 bg-gradient-to-r from-sui-blue via-sui-cyan to-sui-purple rounded-3xl blur-md opacity-40 group-hover:opacity-75 transition duration-700" />
+
+              <div className="relative aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-sky-500/30 shadow-2xl">
+                <Image
+                  src="/profile.jpg"
+                  alt="Samuel S. Campozano López"
+                  fill
+                  sizes="(max-width: 768px) 90vw, 384px"
                   priority
                   className="object-cover object-top transition duration-500 group-hover:scale-105"
                 />
-                
-                {/* Overlay Badge at bottom of picture */}
-                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-navy-950 via-navy-950/80 to-transparent">
+
+                <div className="absolute bottom-0 inset-x-0 p-4 pt-10 bg-gradient-to-t from-navy-950 via-navy-950/85 to-transparent">
                   <p className="text-white font-bold text-lg">Samuel S. Campozano López</p>
-                  <p className="text-sui-cyan text-xs font-mono">Lead Engineer & Software Architect</p>
+                  <p className="text-sui-cyan text-xs font-mono">{t.about.photoCaption}</p>
                 </div>
               </div>
             </div>
@@ -93,19 +94,13 @@ export default function About() {
             className="lg:col-span-7 space-y-5"
           >
             <div className="space-y-4 text-slate-300 text-base md:text-lg leading-relaxed">
-              <p className="font-light">
-                {t.about.p1}
-              </p>
-              <p className="font-light">
-                {t.about.p2}
-              </p>
-              <p className="font-light">
-                {t.about.p3}
-              </p>
+              <p className="font-light">{t.about.p1}</p>
+              <p className="font-light">{t.about.p2}</p>
+              <p className="font-light">{t.about.p3}</p>
             </div>
 
             {/* High Impact KPI Stat Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 pt-4">
+            <div className="grid grid-cols-2 gap-4 pt-4">
               {[
                 { data: t.about.stats.stat1, icon: statIcons[0] },
                 { data: t.about.stats.stat2, icon: statIcons[1] },
@@ -131,8 +126,7 @@ export default function About() {
         </div>
 
         {/* Competencies and Language Proficiency */}
-        <div className="grid lg:grid-cols-12 gap-8 mt-12">
-          {/* Professional Competencies */}
+        <div className="grid lg:grid-cols-12 gap-8 mt-10">
           <div className="lg:col-span-7 space-y-4">
             <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
               <Sparkles size={20} className="text-sui-cyan" />
@@ -159,7 +153,6 @@ export default function About() {
             </div>
           </div>
 
-          {/* Spoken Languages */}
           <div className="lg:col-span-5 space-y-4">
             <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
               <Globe size={20} className="text-sui-blue" />
@@ -169,9 +162,9 @@ export default function About() {
             <div className="glass-card p-6 rounded-2xl border border-sky-500/15 bg-navy-900/60 space-y-4">
               {t.about.languages.map((lang, index) => (
                 <div key={index} className="space-y-1.5">
-                  <div className="flex justify-between text-xs md:text-sm font-medium">
+                  <div className="flex justify-between text-xs md:text-sm font-medium gap-2">
                     <span className="text-slate-200">{lang.name}</span>
-                    <span className="text-sui-cyan font-mono">{lang.level}</span>
+                    <span className="text-sui-cyan font-mono text-right">{lang.level}</span>
                   </div>
                   <div className="h-2 bg-navy-950 rounded-full overflow-hidden border border-white/5">
                     <motion.div
@@ -187,6 +180,31 @@ export default function About() {
             </div>
           </div>
         </div>
+
+        {/* LinkedIn Recommendation / Advisor Endorsement */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mt-10 glass-card rounded-2xl p-6 md:p-8 border border-sky-500/20 bg-gradient-to-r from-navy-900/80 via-navy-900/60 to-sky-950/30 relative"
+        >
+          <Quote size={32} className="text-sui-cyan/25 absolute top-5 right-6" />
+          <p className="text-[11px] font-mono uppercase tracking-widest text-sui-cyan mb-3">
+            {t.about.recommendation.label}
+          </p>
+          <blockquote className="text-sm md:text-base text-slate-200 leading-relaxed font-light italic max-w-4xl">
+            “{t.about.recommendation.quote}”
+          </blockquote>
+          <div className="mt-4 pt-3 border-t border-sky-500/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <div>
+              <span className="text-white font-semibold">{t.about.recommendation.author}</span>
+              <span className="text-slate-500 mx-2">•</span>
+              <span className="text-sui-blue">{t.about.recommendation.role}</span>
+            </div>
+            <span className="text-slate-400">{t.about.recommendation.date}</span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

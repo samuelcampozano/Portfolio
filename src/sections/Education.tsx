@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { GraduationCap, Award, Trophy, Calendar, MapPin } from 'lucide-react';
+import { GraduationCap, Award, Trophy, Calendar, MapPin, Globe2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function Education() {
@@ -28,7 +28,7 @@ export default function Education() {
 
         <div className="grid lg:grid-cols-12 gap-8 max-w-6xl mx-auto">
           {/* Degrees Column */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-6 space-y-6">
             <h3 className="text-xl font-bold text-white flex items-center gap-2 mb-6">
               <GraduationCap size={22} className="text-sui-cyan" />
               <span>{t.education.degreesTitle}</span>
@@ -41,7 +41,7 @@ export default function Education() {
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
+                  transition={{ delay: idx * 0.08 }}
                   className="glass-card glass-card-hover p-6 rounded-2xl border border-sky-500/15 bg-navy-900/70 relative"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -54,12 +54,10 @@ export default function Education() {
                     </span>
                   </div>
 
-                  <h4 className="text-lg font-bold text-white mb-1">
-                    {deg.degree}
-                  </h4>
-                  <div className="flex items-center gap-3 text-xs md:text-sm font-mono text-sui-blue mb-3">
+                  <h4 className="text-lg font-bold text-white mb-1">{deg.degree}</h4>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm font-mono text-sui-blue mb-3">
                     <span>{deg.institution}</span>
-                    <span>•</span>
+                    <span className="text-slate-600">•</span>
                     <span className="text-slate-400 flex items-center gap-1">
                       <MapPin size={12} /> {deg.location}
                     </span>
@@ -67,53 +65,92 @@ export default function Education() {
                   <p className="text-xs md:text-sm text-slate-300 leading-relaxed font-light">
                     {deg.description}
                   </p>
+
+                  {deg.metrics && deg.metrics.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-white/5">
+                      {deg.metrics.map((metric, mIdx) => (
+                        <span
+                          key={mIdx}
+                          className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-navy-950 text-sui-cyan border border-sky-500/20"
+                        >
+                          {metric}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </motion.div>
               ))}
             </div>
           </div>
 
-          {/* Hackathons & Certifications Column */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* Hackathons, Honors & Certifications Column */}
+          <div className="lg:col-span-6 space-y-6">
             <h3 className="text-xl font-bold text-white flex items-center gap-2 mb-6">
-              <Trophy size={22} className="text-sui-teal" />
+              <Trophy size={22} className="text-amber-300" />
               <span>{t.education.certificationsTitle}</span>
             </h3>
 
-            <div className="space-y-4">
-              {t.education.certifications.map((cert, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="glass-card glass-card-hover p-5 rounded-2xl border border-sky-500/15 bg-navy-900/70 flex items-start gap-4"
-                >
-                  <div className={`p-2.5 rounded-xl shrink-0 ${
-                    cert.type === 'hackathon' 
-                      ? 'bg-gradient-to-br from-sui-blue/20 to-sui-cyan/20 border border-sui-cyan/30 text-sui-cyan'
-                      : 'bg-white/5 border border-white/10 text-sui-purple'
-                  }`}>
-                    {cert.type === 'hackathon' ? <Trophy size={20} /> : <Award size={20} />}
-                  </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+              {t.education.certifications.map((cert, idx) => {
+                const isWinner = cert.type === 'award';
+                const isHackathon = cert.type === 'hackathon';
+                const isLang = cert.type === 'language';
 
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-sm md:text-base font-bold text-white">
-                        {cert.title}
-                      </h4>
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.05 }}
+                    className={`glass-card glass-card-hover p-4 md:p-5 rounded-2xl bg-navy-900/70 flex items-start gap-3.5 ${
+                      isWinner ? 'border-amber-400/40 bg-gradient-to-r from-amber-500/10 to-navy-900/80' : 'border-sky-500/15'
+                    }`}
+                  >
+                    <div
+                      className={`p-2.5 rounded-xl shrink-0 border ${
+                        isWinner
+                          ? 'bg-amber-400/20 border-amber-300/40 text-amber-300'
+                          : isHackathon
+                          ? 'bg-gradient-to-br from-sui-blue/20 to-sui-cyan/20 border-sui-cyan/30 text-sui-cyan'
+                          : isLang
+                          ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-300'
+                          : 'bg-white/5 border-white/10 text-sui-purple'
+                      }`}
+                    >
+                      {isWinner || isHackathon ? (
+                        <Trophy size={18} />
+                      ) : isLang ? (
+                        <Globe2 size={18} />
+                      ) : (
+                        <Award size={18} />
+                      )}
                     </div>
-                    <p className="text-xs text-sui-blue font-mono mt-1">
-                      {cert.issuer}
-                    </p>
-                    {cert.date && (
-                      <span className="inline-block mt-2 text-[11px] font-mono px-2 py-0.5 rounded bg-navy-950 text-slate-400 border border-white/5">
-                        {cert.date}
-                      </span>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
+
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <h4 className="text-sm md:text-[15px] font-bold text-white leading-snug">
+                          {cert.title}
+                        </h4>
+                        {cert.date && (
+                          <span
+                            className={`shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                              isWinner
+                                ? 'bg-amber-400/15 text-amber-200 border-amber-300/30'
+                                : 'bg-navy-950 text-slate-400 border-white/10'
+                            }`}
+                          >
+                            {cert.date}
+                          </span>
+                        )}
+                      </div>
+                      <p className={`text-xs font-mono mt-1 ${isWinner ? 'text-amber-200/90' : 'text-sui-blue'}`}>
+                        {cert.issuer}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>

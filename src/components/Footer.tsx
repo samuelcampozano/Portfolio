@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUp, Package } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function Footer() {
@@ -35,22 +35,35 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-navy-900 border border-sky-500/15 text-slate-400 hover:text-white hover:border-sui-cyan transition-all"
               aria-label="GitHub Profile"
+              title="GitHub"
             >
               <Github size={18} />
             </a>
             <a
-              href="https://www.linkedin.com/in/samuel-campozano-711a6824a/"
+              href="https://www.linkedin.com/in/samuel-campozano-lopez/"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-navy-900 border border-sky-500/15 text-slate-400 hover:text-white hover:border-sui-cyan transition-all"
               aria-label="LinkedIn Profile"
+              title="LinkedIn"
             >
               <Linkedin size={18} />
+            </a>
+            <a
+              href="https://pkg.go.dev/search?q=github.com%2Fsamuelcampozano"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-xl bg-navy-900 border border-sky-500/15 text-slate-400 hover:text-white hover:border-sui-cyan transition-all"
+              aria-label="Go Packages on pkg.go.dev"
+              title="Go Packages (pkg.go.dev)"
+            >
+              <Package size={18} />
             </a>
             <a
               href="mailto:samuelco860@gmail.com"
               className="p-2.5 rounded-xl bg-navy-900 border border-sky-500/15 text-slate-400 hover:text-white hover:border-sui-cyan transition-all"
               aria-label="Send Email"
+              title="Email"
             >
               <Mail size={18} />
             </a>

@@ -1,7 +1,16 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2, MessageSquare } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Loader2,
+  CheckCircle2,
+  MessageSquare,
+  Download,
+} from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
@@ -15,23 +24,29 @@ type FormData = {
 
 export default function Contact() {
   const { t } = useLanguage();
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<FormData>();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    // Open email client with pre-filled details as a reliable direct contact method
     const mailtoUrl = `mailto:samuelco860@gmail.com?subject=${encodeURIComponent(
       `[Portfolio Contact] ${data.subject}`
     )}&body=${encodeURIComponent(
       `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
     )}`;
-    
-    // Simulate brief feedback delay
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    window.open(mailtoUrl, '_blank');
-    
+
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const anchor = document.createElement('a');
+    anchor.href = mailtoUrl;
+    anchor.rel = 'noopener noreferrer';
+    anchor.click();
+
     setIsSubmitting(false);
     setIsSuccess(true);
     reset();
@@ -55,9 +70,7 @@ export default function Contact() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
             {t.contact.title} <span className="text-gradient">{t.contact.titleHighlight}</span>
           </h2>
-          <p className="text-slate-400 text-sm md:text-base">
-            {t.contact.subtitle}
-          </p>
+          <p className="text-slate-400 text-sm md:text-base">{t.contact.subtitle}</p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
@@ -68,14 +81,13 @@ export default function Contact() {
             viewport={{ once: true }}
             className="lg:col-span-5 space-y-4"
           >
-            <div className="glass-card p-6 md:p-8 rounded-2xl border border-sky-500/15 bg-navy-900/80 space-y-6">
-              <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <div className="glass-card p-6 md:p-8 rounded-2xl border border-sky-500/15 bg-navy-900/80 space-y-5">
+              <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <MessageSquare size={18} className="text-sui-cyan" />
                 <span>{t.contact.infoTitle}</span>
               </h3>
 
-              {/* Email */}
-              <a 
+              <a
                 href="mailto:samuelco860@gmail.com"
                 className="flex items-center gap-4 p-3 rounded-xl bg-navy-950/80 border border-sky-500/15 hover:border-sui-cyan/50 text-slate-300 hover:text-white transition-all group"
               >
@@ -88,8 +100,7 @@ export default function Contact() {
                 </div>
               </a>
 
-              {/* Phone / WhatsApp */}
-              <a 
+              <a
                 href="https://wa.me/593984051237"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -104,24 +115,49 @@ export default function Contact() {
                 </div>
               </a>
 
-              {/* Location */}
               <div className="flex items-center gap-4 p-3 rounded-xl bg-navy-950/80 border border-sky-500/15 text-slate-300">
                 <div className="p-2.5 rounded-lg bg-sui-purple/10 text-sui-purple">
                   <MapPin size={18} />
                 </div>
                 <div>
                   <p className="text-xs text-slate-400 font-mono">{t.contact.locationLabel}</p>
-                  <p className="font-semibold text-sm text-white">Manta, Manabí, Ecuador 🇪🇨</p>
+                  <p className="font-semibold text-sm text-white">
+                    Manta, Manabí, Ecuador <span aria-hidden="true">🇪🇨</span>
+                  </p>
                 </div>
               </div>
 
-              {/* Status Note */}
+              {/* Localized Status Card */}
               <div className="p-4 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs text-slate-300 leading-relaxed font-mono">
                 <div className="flex items-center gap-2 text-sui-cyan font-bold mb-1">
-                  <span className="w-2 h-2 rounded-full bg-sui-cyan animate-ping" />
-                  <span>Available for Opportunities</span>
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sui-cyan opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-sui-cyan"></span>
+                  </span>
+                  <span>{t.contact.availabilityTitle}</span>
                 </div>
-                Open for full-time engineering roles, high-scale system architecture, and Web3 advisory.
+                {t.contact.availabilityNote}
+              </div>
+
+              {/* Specialized CV Downloads */}
+              <div className="pt-2 border-t border-sky-500/10">
+                <p className="text-[11px] font-mono text-slate-400 mb-2.5">
+                  {t.contact.cvTracksTitle}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {t.contact.cvTracks.map((track) => (
+                    <a
+                      key={track.href}
+                      href={track.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono bg-navy-950 border border-sky-500/20 text-slate-200 hover:border-sui-cyan hover:text-sui-cyan transition-colors"
+                    >
+                      <Download size={12} />
+                      <span>{track.label}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </motion.div>
@@ -136,10 +172,12 @@ export default function Contact() {
             <div className="glass-card p-6 md:p-8 rounded-2xl border border-sky-500/15 bg-navy-900/80">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
-                  {/* Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-slate-400">{t.contact.form.nameLabel}</label>
+                    <label htmlFor="contact-name" className="text-xs font-mono text-slate-400">
+                      {t.contact.form.nameLabel}
+                    </label>
                     <input
+                      id="contact-name"
                       {...register("name", { required: t.contact.form.nameRequired })}
                       className="w-full bg-navy-950 border border-sky-500/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sui-cyan transition-colors"
                       placeholder={t.contact.form.namePlaceholder}
@@ -147,16 +185,19 @@ export default function Contact() {
                     {errors.name && <span className="text-rose-400 text-xs">{errors.name.message}</span>}
                   </div>
 
-                  {/* Email */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-slate-400">{t.contact.form.emailLabel}</label>
+                    <label htmlFor="contact-email" className="text-xs font-mono text-slate-400">
+                      {t.contact.form.emailLabel}
+                    </label>
                     <input
-                      {...register("email", { 
+                      id="contact-email"
+                      type="email"
+                      {...register("email", {
                         required: t.contact.form.emailRequired,
                         pattern: {
                           value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                          message: t.contact.form.emailInvalid
-                        }
+                          message: t.contact.form.emailInvalid,
+                        },
                       })}
                       className="w-full bg-navy-950 border border-sky-500/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sui-cyan transition-colors"
                       placeholder={t.contact.form.emailPlaceholder}
@@ -165,10 +206,12 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* Subject */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-slate-400">{t.contact.form.subjectLabel}</label>
+                  <label htmlFor="contact-subject" className="text-xs font-mono text-slate-400">
+                    {t.contact.form.subjectLabel}
+                  </label>
                   <input
+                    id="contact-subject"
                     {...register("subject", { required: t.contact.form.subjectRequired })}
                     className="w-full bg-navy-950 border border-sky-500/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sui-cyan transition-colors"
                     placeholder={t.contact.form.subjectPlaceholder}
@@ -176,10 +219,12 @@ export default function Contact() {
                   {errors.subject && <span className="text-rose-400 text-xs">{errors.subject.message}</span>}
                 </div>
 
-                {/* Message */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-slate-400">{t.contact.form.messageLabel}</label>
+                  <label htmlFor="contact-message" className="text-xs font-mono text-slate-400">
+                    {t.contact.form.messageLabel}
+                  </label>
                   <textarea
+                    id="contact-message"
                     {...register("message", { required: t.contact.form.messageRequired })}
                     rows={4}
                     className="w-full bg-navy-950 border border-sky-500/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sui-cyan transition-colors resize-none"
@@ -210,6 +255,9 @@ export default function Contact() {
                     </>
                   )}
                 </button>
+                <p className="text-[11px] font-mono text-slate-500 text-center">
+                  {t.contact.form.mailtoNote}
+                </p>
               </form>
             </div>
           </motion.div>

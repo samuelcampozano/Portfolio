@@ -1,38 +1,38 @@
-# Samuel S. Campozano Lopez - Professional Portfolio
+# Samuel S. Campozano López — Portfolio
 
-A cutting-edge, dark-themed professional portfolio website for Samuel S. Campozano Lopez, a Data Science & Blockchain Developer.
+Bilingual (EN / ES) personal portfolio for **Samuel Segundo Campozano López** — AI Engineer, Blockchain Developer, and Software Architect.
+
+Live site: [https://portfolio-seven-jade-tg9cqnc8rj.vercel.app/](https://portfolio-seven-jade-tg9cqnc8rj.vercel.app/)
 
 ## Tech Stack
 
-- **Framework:** Next.js 14+ (App Router)
-- **Styling:** Tailwind CSS v4
-- **Animations:** Framer Motion, GSAP
-- **Icons:** Lucide React
-- **Language:** TypeScript
+- **Framework:** Next.js 16 (App Router, Turbopack)
+- **Language:** TypeScript 5 & React 19
+- **Styling:** Tailwind CSS v4 (Sui-inspired dark palette & glassmorphism)
+- **Motion & Icons:** Framer Motion 12, Lucide React
+- **Forms:** React Hook Form
 
-## Features
+## Highlights
 
-- **Hero Section:** Dynamic typing animation and particle background.
-- **About Me:** Professional bio and key stats.
-- **Experience:** Interactive timeline of professional history.
-- **Projects:** Bento grid showcase of featured projects.
-- **Skills:** Interactive skill cloud.
-- **Contact:** Functional contact form.
+- **Bilingual EN / ES Toggle:** Hydration-safe React context with `localStorage` persistence and dynamic resume downloads pointing to English or Spanish PDFs.
+- **Role-Specific CV Tracks:** Direct download links for General (AI & Blockchain), Web3 & Full-Stack, and Data & Analytics resumes.
+- **Verified Experience & Academics:** Banco Guayaquil HackIAthon 2026 (2nd Place), Manacripex ERP, VIU Master's in AI (8.87/10 partial GPA), ULEAM IT Engineering (Thesis 20/20), and advisor recommendation.
+- **Filterable Project & Go Registry Showcase:** Featured Web3/Sui/Solana/Arbitrum dApps, Agentic AI & ML platforms, and 5 live open-source Go libraries published on `pkg.go.dev`.
 
-## Getting Started
+## Local Development
 
-1.  Install dependencies:
-    ```bash
-    npm install
-    ```
+```bash
+npm install
+npm run dev
+```
 
-2.  Run the development server:
-    ```bash
-    npm run dev
-    ```
+Build and lint:
 
-3.  Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run lint
+npm run build
+```
 
 ## License
 
-© 2025 Samuel S. Campozano Lopez. All rights reserved.
+© 2026 Samuel S. Campozano López. All rights reserved.

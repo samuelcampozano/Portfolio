@@ -25,14 +25,14 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'py-3 bg-navy-950/80 backdrop-blur-xl border-b border-sky-500/15 shadow-lg shadow-black/40'
+          ? 'py-3 bg-navy-950/85 backdrop-blur-xl border-b border-sky-500/15 shadow-lg shadow-black/40'
           : 'py-5 bg-transparent'
       }`}
     >
       <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
         {/* Brand Logo */}
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           className="group flex items-center gap-2 text-xl md:text-2xl font-bold font-mono tracking-tight text-white transition-transform hover:scale-105"
         >
           <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-sui-blue-dark to-sui-cyan flex items-center justify-center text-navy-950 font-black text-sm shadow-md shadow-sui-blue/30 group-hover:shadow-sui-cyan/50 transition-all">
@@ -43,7 +43,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center space-x-1 p-1.5 rounded-full bg-navy-900/60 border border-sky-500/20 backdrop-blur-md">
+        <nav aria-label="Primary" className="hidden lg:flex items-center space-x-1 p-1.5 rounded-full bg-navy-900/60 border border-sky-500/20 backdrop-blur-md">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -57,10 +57,11 @@ export default function Navbar() {
 
         {/* Right Side Actions: Language Toggle + Resume Download */}
         <div className="hidden md:flex items-center space-x-3">
-          {/* Language Switcher */}
           <div className="flex items-center p-1 rounded-full bg-navy-900/80 border border-sky-500/20 backdrop-blur-md text-xs font-mono">
             <button
+              type="button"
               onClick={() => setLanguage('en')}
+              aria-pressed={language === 'en'}
               className={`px-3 py-1 rounded-full transition-all duration-200 flex items-center gap-1 cursor-pointer ${
                 language === 'en'
                   ? 'bg-gradient-to-r from-sui-blue to-sui-cyan text-navy-950 font-bold shadow-sm'
@@ -71,7 +72,9 @@ export default function Navbar() {
               EN
             </button>
             <button
+              type="button"
               onClick={() => setLanguage('es')}
+              aria-pressed={language === 'es'}
               className={`px-3 py-1 rounded-full transition-all duration-200 flex items-center gap-1 cursor-pointer ${
                 language === 'es'
                   ? 'bg-gradient-to-r from-sui-blue to-sui-cyan text-navy-950 font-bold shadow-sm'
@@ -83,7 +86,6 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Resume Download Button */}
           <a
             href={t.hero.cvUrl}
             target="_blank"
@@ -97,8 +99,8 @@ export default function Navbar() {
 
         {/* Mobile Menu & Language Toggle */}
         <div className="flex md:hidden items-center gap-2">
-          {/* Mobile Language Switcher */}
           <button
+            type="button"
             onClick={toggleLanguage}
             className="p-2 rounded-lg bg-navy-900 border border-sky-500/20 text-sui-cyan flex items-center gap-1 text-xs font-mono cursor-pointer"
             aria-label="Toggle language"
@@ -108,9 +110,11 @@ export default function Navbar() {
           </button>
 
           <button
+            type="button"
             className="p-2 text-white bg-navy-900 rounded-lg border border-sky-500/20 focus:outline-none cursor-pointer"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Navigation Menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -144,6 +148,7 @@ export default function Navbar() {
                   <span>Language / Idioma:</span>
                   <div className="flex gap-2">
                     <button
+                      type="button"
                       onClick={() => setLanguage('en')}
                       className={`px-3 py-1 rounded-md text-xs font-mono cursor-pointer ${
                         language === 'en'
@@ -154,6 +159,7 @@ export default function Navbar() {
                       English
                     </button>
                     <button
+                      type="button"
                       onClick={() => setLanguage('es')}
                       className={`px-3 py-1 rounded-md text-xs font-mono cursor-pointer ${
                         language === 'es'

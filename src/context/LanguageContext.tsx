@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Language, TranslationContent, translations } from '@/data/translations';
 
 interface LanguageContextType {
@@ -13,27 +13,26 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('portfolio_lang') as Language | null;
-      if (saved === 'en' || saved === 'es') {
-        return saved;
-      }
+  const [language, setLanguageState] = useState<Language>('en');
+
+  // Hydrate saved locale after mount to avoid SSR hydration mismatches.
+  useEffect(() => {
+    const saved = window.localStorage.getItem('portfolio_lang');
+    if (saved === 'es' || saved === 'en') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLanguageState(saved);
+      document.documentElement.lang = saved;
     }
-    return 'en';
-  });
+  }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('portfolio_lang', lang);
-      document.documentElement.lang = lang;
-    }
+    window.localStorage.setItem('portfolio_lang', lang);
+    document.documentElement.lang = lang;
   };
 
   const toggleLanguage = () => {
-    const nextLang = language === 'en' ? 'es' : 'en';
-    setLanguage(nextLang);
+    setLanguage(language === 'en' ? 'es' : 'en');
   };
 
   const t = translations[language];

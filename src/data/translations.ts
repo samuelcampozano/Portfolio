@@ -4,18 +4,28 @@ export interface ProjectData {
   id: string;
   title: string;
   category: string;
-  categoryKey: 'web3' | 'ai' | 'backend' | 'all';
+  categoryKey: 'web3' | 'ai' | 'backend';
   tagline: string;
   description: string;
   event?: string;
   stats: string[];
   tech: string[];
+  stars?: number;
   links: {
     github?: string;
     demo?: string;
     pkg?: string;
+    video?: string;
+    showcase?: string;
   };
   featured?: boolean;
+}
+
+export interface GoPackageData {
+  name: string;
+  summary: string;
+  tag: string;
+  pkgUrl: string;
 }
 
 export interface ExperienceData {
@@ -38,13 +48,14 @@ export interface EducationData {
   period: string;
   description: string;
   tag?: string;
+  metrics?: string[];
 }
 
 export interface CertificationData {
   title: string;
   issuer: string;
   date?: string;
-  type: 'hackathon' | 'certification' | 'language';
+  type: 'award' | 'hackathon' | 'certification' | 'language';
 }
 
 export interface CompetencyData {
@@ -73,6 +84,7 @@ export interface TranslationContent {
     viewProjects: string;
     downloadCV: string;
     contactMe: string;
+    highlights: string[];
     location: string;
     status: string;
     cvUrl: string;
@@ -81,6 +93,7 @@ export interface TranslationContent {
     sectionTag: string;
     title: string;
     titleHighlight: string;
+    photoCaption: string;
     p1: string;
     p2: string;
     p3: string;
@@ -94,6 +107,13 @@ export interface TranslationContent {
     competencies: CompetencyData[];
     languagesTitle: string;
     languages: { name: string; level: string; percent: number }[];
+    recommendation: {
+      label: string;
+      quote: string;
+      author: string;
+      role: string;
+      date: string;
+    };
   };
   experience: {
     sectionTag: string;
@@ -124,8 +144,13 @@ export interface TranslationContent {
     filterBackend: string;
     viewGithub: string;
     liveDemo: string;
+    showcaseLabel: string;
+    demoVideo: string;
     sourceCode: string;
     packageRegistry: string;
+    goStripTitle: string;
+    goStripSubtitle: string;
+    goPackages: GoPackageData[];
     items: ProjectData[];
   };
   skills: {
@@ -148,7 +173,10 @@ export interface TranslationContent {
     emailLabel: string;
     phoneLabel: string;
     locationLabel: string;
-    availabilityLabel: string;
+    availabilityTitle: string;
+    availabilityNote: string;
+    cvTracksTitle: string;
+    cvTracks: { label: string; href: string }[];
     form: {
       nameLabel: string;
       namePlaceholder: string;
@@ -161,7 +189,7 @@ export interface TranslationContent {
       submitBtn: string;
       submitting: string;
       successMessage: string;
-      errorMessage: string;
+      mailtoNote: string;
       nameRequired: string;
       emailRequired: string;
       emailInvalid: string;
@@ -188,180 +216,228 @@ export const translations: Record<Language, TranslationContent> = {
       resumeBtn: "CV",
     },
     hero: {
-      badge: "Sui & Web3 Builder • Systems & AI Architect",
+      badge: "2nd Place • Banco Guayaquil HackIAthon 2026",
       greeting: "Hello, I am",
       name: "Samuel S. Campozano López",
-      title: "Lead Software Engineer • Software Architect • AI & Blockchain Specialist",
+      title: "AI Engineer • Blockchain Developer • Software Architect",
       roles: [
-        "Lead Software Engineer",
-        "Software Architect",
-        "Go & Systems Developer",
-        "AI & Blockchain Specialist",
-        "Sui Move & Web3 Developer",
-        "MLOps & Data Scientist"
+        "AI Engineer & Agentic Systems",
+        "Blockchain Developer (Sui · Solana · Rust)",
+        "Lead Software Architect",
+        "Go & Industrial IoT Engineer",
+        "MLOps & Clinical AI Builder",
       ],
-      bio: "Designing and engineering mission-critical systems: from industrial IoT telemetries & enterprise ERPs in Go, to clinical AI pipelines in Python and decentralized protocols on Sui and Arbitrum.",
+      bio: "Information Technology Engineer shipping auditable agentic AI (Microsoft Foundry / Azure OpenAI), decentralized protocols on Sui, Walrus, Solana & Arbitrum, enterprise Go ERPs, and industrial IoT libraries.",
       viewProjects: "Explore Projects",
       downloadCV: "Download CV (EN)",
       contactMe: "Get in Touch",
+      highlights: [
+        "Microsoft Foundry · Responsible AI",
+        "Sui Move · Walrus · Solana",
+        "5 Live Go Packages on pkg.go.dev",
+        "MSc AI (VIU) · 8.87/10 GPA",
+      ],
       location: "Manta, Manabí, Ecuador",
-      status: "Available for high-impact roles & Web3 consulting",
+      status: "Open to remote worldwide & high-impact engineering roles",
       cvUrl: "/Samuel_Campozano_Lopez_CV.pdf",
     },
     about: {
       sectionTag: "ARCHITECT & BUILDER",
-      title: "Engineering Scalable Intelligence &",
+      title: "Engineering Auditable AI &",
       titleHighlight: "Decentralized Systems",
-      p1: "I am a Lead Software Engineer and Software Architect specializing in Artificial Intelligence and Blockchain technologies, currently pursuing a Master's Degree in Artificial Intelligence at Universidad Internacional de Valencia (VIU).",
-      p2: "At Manacripex Cía. Ltda., I architected and built 95% of an enterprise-grade ERP in Go, PostgreSQL, and React from the ground up, successfully replacing legacy infrastructure across industrial processing facilities. In open source, I engineer specialized Go libraries ranging from electronic invoicing & cryptography to industrial Modbus TCP telemetry for solar inverters.",
-      p3: "As a Web3 pioneer on the Sui blockchain, I architect resource-oriented Move smart contracts and decentralized applications leveraging zkLogin, Walrus decentralized storage, and Arbitrum Stylus Rust WASM.",
+      photoCaption: "AI Engineer · Blockchain Dev · Software Architect",
+      p1: "I am an Information Technology Engineer (ULEAM, 2026; thesis 20/20) currently pursuing a Master's Degree in Artificial Intelligence at Universidad Internacional de Valencia (VIU, 8.87/10 weighted average across the first 18/60 ECTS). In October 2026, I earned 2nd Place in the Banco Guayaquil HackIAthon 2026 Grand Final (48 finalists out of 692 applicants) as AI Engineer designing regulated-banking agentic architectures.",
+      p2: "At Manacripex Cía. Ltda., I architected and implemented 95% of the core of a full-stack corporate ERP (Go, PostgreSQL, React) from scratch, including LLM-powered natural-language querying and WhatsApp Business API integration. In open source, I maintain five live Go libraries on pkg.go.dev spanning Ecuador SRI cryptography, solar/refrigeration Modbus telemetry, fleet video telematics, and read-only IMAP-to-LLM tooling.",
+      p3: "Across Web3, I build verifiable, privacy-preserving systems: YetiPure (Sui Move 2024, Walrus proofs & post-quantum account checks — CLAY Hackathon III & Supabase Builder Day Manta), Nodus (zero-custody vault on Walrus & Solana Devnet PDAs), Lexius Pay (Arbitrum Stylus Rust WASM + GPT-4o Vision), Cardjoybday, DeepUrge, and SuiLoyal.",
       stats: {
-        stat1: { value: "95%", label: "Core ERP Built", sub: "Go, Postgres & React from scratch" },
-        stat2: { value: "92.2%", label: "Recall Rate", sub: "Predictive early-warning ML model" },
-        stat3: { value: "120K+", label: "TPS Tested", sub: "Sui Move smart contract capability" },
-        stat4: { value: "C1", label: "Advanced English", sub: "Oxford Institute Certified" },
+        stat1: { value: "2nd", label: "HackIAthon 2026", sub: "Grand Final • 48 of 692 applicants" },
+        stat2: { value: "95%", label: "Core ERP Built", sub: "Go, PostgreSQL & React from scratch" },
+        stat3: { value: "5", label: "Go Packages Live", sub: "Published & indexed on pkg.go.dev" },
+        stat4: { value: "8.87", label: "MSc AI GPA / 10", sub: "VIU • Plus ULEAM Thesis 20/20" },
       },
       competenciesTitle: "Core Professional Competencies",
       competencies: [
         {
-          title: "Technical Architecture & Communication",
-          description: "Translating complex engineering and data concepts into clear business insights and executive technical blueprints.",
-          iconName: "FileText"
+          title: "Responsible & Auditable AI",
+          description: "Designing bounded tool calling, strict JSON schemas, human-in-the-loop reviews, and LOPDP-aligned guardrails.",
+          iconName: "ShieldCheck",
         },
         {
           title: "End-to-End Product Ownership",
-          description: "Managing complete software lifecycles: from domain-driven architectural design to post-launch hypercare and adoption.",
-          iconName: "ShieldCheck"
+          description: "Delivering complete lifecycles from domain architecture and smart contracts to production hypercare and user training.",
+          iconName: "Cpu",
         },
         {
-          title: "Systematic Problem Solving",
-          description: "Analytical mindset, deep debugging, and operational process optimization under strict production constraints.",
-          iconName: "Cpu"
+          title: "Technical Communication",
+          description: "Translating complex architecture, cryptography, and ML decisions into executive briefs and jury defenses.",
+          iconName: "FileText",
         },
         {
-          title: "Continuous Learning & Mentorship",
-          description: "Active contributor in open-source ecosystems, technical documentation reader, and community technology instructor.",
-          iconName: "Sparkles"
-        }
+          title: "Continuous Learning & Open Source",
+          description: "Shipping documented libraries, hackathon prototypes, and multilingual community apps with reproducible tests.",
+          iconName: "Sparkles",
+        },
       ],
       languagesTitle: "Languages & Communication",
       languages: [
         { name: "Spanish", level: "Native", percent: 100 },
         { name: "English", level: "C1 Advanced (Oxford Institute)", percent: 90 },
         { name: "Portuguese", level: "Intermediate", percent: 60 },
-        { name: "French", level: "Basic / Elementary", percent: 30 },
-      ]
+        { name: "French", level: "Basic (In progress)", percent: 30 },
+      ],
+      recommendation: {
+        label: "LinkedIn Recommendation • ULEAM Thesis Advisor",
+        quote:
+          "I had the privilege of serving as Samuel Campozano's thesis advisor at Universidad Laica Eloy Alfaro de Manabí. Throughout his machine-learning project for the education sector, Samuel showed exceptional commitment and strong research ability. His work is meticulous and responsible, with solid professional projection. Beyond his technical skill, he stands out for his strong interpersonal attitude and English fluency.",
+        author: "Dr. Jorge Iván Pincay Ponce",
+        role: "PhD in Computer Science • Professor at ULEAM",
+        date: "Sep 2025",
+      },
     },
     experience: {
       sectionTag: "CAREER TRACK RECORD",
       title: "Professional",
       titleHighlight: "Experience",
-      subtitle: "Proven experience architecting enterprise systems, clinical AI solutions, and decentralized Web3 platforms.",
+      subtitle: "Verified delivery across regulated-banking agentic AI, enterprise ERPs, clinical ML, Web3 protocols, and IT systems.",
       present: "Present",
       items: [
+        {
+          id: "hackiathon-2026",
+          role: "AI Engineer — Team 05",
+          company: "Banco Guayaquil — HackIAthon 2026",
+          location: "Guayaquil, Ecuador",
+          period: "Oct 2026",
+          type: "2nd Place • Grand Final",
+          description:
+            "Won 2nd Place overall in the Grand Final after being selected among 48 finalists from 692 national applicants (top 6.9%) in partnership with Microsoft, VIAMATICA, ESPOL, Kruger, and Telconet.",
+          highlights: [
+            "Designed the enterprise Agentic AI architecture on Microsoft Foundry (Azure AI Foundry) / Azure OpenAI with stateful threads, bounded function calling, and strict JSON-schema tool contracts.",
+            "Engineered responsible-AI guardrails: Azure AI Content Safety (Prompt Shields), hallucination controls, output validation, decision traceability, human-in-the-loop review, and Microsoft Entra ID.",
+            "Aligned sensitive-data handling and masking with Ecuador's data-protection law (LOPDP) for regulated banking.",
+            "Collaborated across Solutions Architecture, Full Stack, and DevOps on Azure DevOps & GitHub Copilot Business, and defended the architecture before the executive jury (NDA environment).",
+          ],
+          skills: ["Microsoft Foundry", "Azure OpenAI", "Agentic AI", "Content Safety", "Function Calling", "LOPDP", "Human-in-the-Loop", "Azure DevOps"],
+        },
         {
           id: "manacripex",
           role: "Lead Software Engineer / Software Architect",
           company: "Manacripex Cía. Ltda.",
           location: "Manta, Manabí, Ecuador",
-          period: "Late 2025 – Present",
+          period: "Nov 2025 – Present",
           type: "Full-time",
-          description: "Spearheaded architectural design and implementation of 95% of the core full-stack corporate ERP (Go, PostgreSQL, React) from scratch, entirely replacing legacy accounting and operational software.",
+          description:
+            "Spearheaded architecture and implemented 95% of the core of a full-stack corporate ERP (Go, PostgreSQL, React) from scratch, replacing legacy accounting and operations software.",
           highlights: [
-            "Architected and implemented 95% of the full-stack corporate ERP in Go, PostgreSQL, and React, replacing obsolete legacy systems.",
-            "Led product launch, hypercare stabilization, and adoption across physical processing plants, guaranteeing real-time data integrity and training managers.",
-            "Collaborated with DevOps on zero-downtime deployment strategies, secure network tunnels, and Meta/WhatsApp Business API enterprise messaging.",
-            "Defined long-term product roadmap: architectural foundation for corporate mobile app and plant camera Computer Vision integration."
+            "Architected and shipped 95% of the core corporate ERP in Go, PostgreSQL, and React across industrial operations and accounting workflows.",
+            "Built an LLM-powered natural-language analytics integration allowing managers to query corporate data and generate charts in plain language.",
+            "Drove rollout, Hypercare stabilization, and plant-floor adoption, ensuring real-time data integrity and training department leads.",
+            "Partnered with DevOps on production deployment strategy, secure network tunnels, CI/CD, and official Meta / WhatsApp Business API messaging; defined mobile app and plant Computer Vision roadmap.",
           ],
-          skills: ["Go", "PostgreSQL", "React", "Docker", "DevOps", "WhatsApp Business API", "Computer Vision Roadmap"]
+          skills: ["Go", "PostgreSQL", "React", "LLMs", "Docker", "DevOps", "WhatsApp Business API", "ERP Architecture"],
+        },
+        {
+          id: "suiloyal",
+          role: "Blockchain Developer",
+          company: "SuiLoyal — Decentralized Loyalty Platform",
+          location: "Remote / Open Source",
+          period: "Aug 2025 – Dec 2025",
+          type: "Open-Source Project",
+          description:
+            "Architected and built a cross-merchant decentralized loyalty platform on the Sui blockchain using dual-module Move smart contracts and a React + TypeScript dashboard.",
+          highlights: [
+            "Engineered gas-efficient, resource-oriented Move smart contracts using capability patterns and deployed on Sui Devnet.",
+            "Implemented tokenized rewards, NFT vouchers, Bronze-to-Platinum tier progression, real-time analytics polling, and zkLogin design patterns.",
+            "Maintained semantic versioning (v1.7.1), TypeScript strict mode, and documented integration flows.",
+          ],
+          skills: ["Sui Blockchain", "Move Language", "Smart Contracts", "TypeScript", "React", "Tokenization", "zkLogin"],
         },
         {
           id: "instituto-neurociencias",
           role: "Bioinformatics & Data Science Intern",
-          company: "Instituto de Neurociencias – ULEAM",
+          company: "Instituto de Neurociencias — ULEAM",
           location: "Manta, Ecuador",
           period: "Jan 2025 – Aug 2025",
           type: "Internship",
-          description: "Designed and implemented NeuroRiskLogic, an AI platform for assessing neurodevelopmental disorder risks, managing complete end-to-end lifecycle.",
+          description:
+            "Designed and implemented NeuroRiskLogic, an AI platform evaluating neurodevelopmental and mental-health alteration risk over 18 clinical and sociodemographic factors.",
           highlights: [
-            "Built automated data cleaning and validation pipelines for multifactor clinical and sociodemographic datasets.",
-            "Developed high-performance RESTful API using FastAPI with JWT authentication and automated OpenAPI (Swagger) documentation.",
-            "Established MLOps pipeline featuring automated model retraining, real-time monitoring (Prometheus / Grafana), and CI/CD via GitHub Actions.",
-            "Integrated a model explainability layer (XAI) to generate interpretable risk recommendations for healthcare professionals."
+            "Built automated ETL cleaning and validation pipelines over multifactor clinical datasets without requiring explicit diagnostic labels.",
+            "Developed a FastAPI REST API with JWT authentication, Swagger/OpenAPI docs, PostgreSQL persistence, and interpretable Random Forest risk recommendations.",
+            "Implemented automated model retraining, Bandit security scanning, multi-stage Docker builds, GitHub Actions CI/CD, and Prometheus/Grafana monitoring.",
           ],
-          skills: ["Python", "FastAPI", "scikit-learn", "MLOps", "Prometheus", "Grafana", "GitHub Actions", "Explainable AI"]
-        },
-        {
-          id: "suiloyal",
-          role: "Blockchain Developer & Architect",
-          company: "SuiLoyal – Decentralized Loyalty Platform",
-          location: "Remote / Project",
-          period: "Oct 2025 – Present",
-          type: "Project / Founder",
-          description: "Architected and developed a decentralized loyalty platform on the Sui blockchain using the Move programming language.",
-          highlights: [
-            "Engineered resource-oriented smart contracts in Move with built-in security controls for safe token management.",
-            "Implemented a cross-platform tokenized rewards engine that significantly enhances interoperability and user asset ownership.",
-            "Resolved traditional loyalty program fragmentation through Web3 decentralized architecture (Move, Sui, zkLogin)."
-          ],
-          skills: ["Sui Blockchain", "Move Language", "Smart Contracts", "zkLogin", "Tokenization", "DeFi"]
+          skills: ["Python", "FastAPI", "Random Forest", "PostgreSQL", "MLOps", "Prometheus", "Grafana", "GitHub Actions", "Docker"],
         },
         {
           id: "kontiki",
           role: "IT Intern",
-          company: "Kontiki S.A. – Luxury Boutique Tourism",
+          company: "Kontiki S.A. — Luxury Boutique Tourism",
           location: "Ecuador",
           period: "Sep 2024 – Dec 2024",
           type: "Internship",
-          description: "Conducted technical infrastructure audits, optimized communications, and provided mission-critical electronic systems maintenance.",
+          description:
+            "Conducted infrastructure audits, optimized internal communications, and supported electronic systems aboard luxury tourist vessels.",
           highlights: [
-            "Conducted technical infrastructure audits and site surveys for a luxury tourist vessel.",
-            "Configured, maintained, and optimized internal communication and telecommunications systems.",
-            "Provided preventive maintenance on electronic systems and technical troubleshooting in a live operational environment."
+            "Audited and documented onboard technology infrastructure and site topology.",
+            "Configured, maintained, and optimized internal telecommunications and networking systems.",
+            "Delivered preventive electronic maintenance and live technical troubleshooting under operational constraints.",
           ],
-          skills: ["Network Infrastructure", "Telecommunications", "Hardware Auditing", "Troubleshooting"]
+          skills: ["Network Infrastructure", "Telecommunications", "Hardware Auditing", "Troubleshooting"],
         },
         {
           id: "juan-montalvo",
-          role: "Degree Capstone Project (Successfully Defended)",
+          role: "Degree Capstone Project (TFG) — Scored 20/20",
           company: "Unidad Educativa Fiscomisional Juan Montalvo",
           location: "Manta, Ecuador",
           period: "2024 – Feb 2026",
-          type: "Research & Capstone",
-          description: "Engineered an early-warning predictive model to detect socioeconomic barriers affecting student performance.",
+          type: "ULEAM Thesis",
+          description:
+            "Built the Academic Early Warning System (SAT) to detect socioeconomic barriers affecting student performance (written thesis 10/10, oral defense 10/10).",
           highlights: [
-            "Achieved a 92.2% Recall rate — strategically prioritized to maximize at-risk student identification and early intervention.",
-            "Applied advanced data mining: Python, scikit-learn, pandas, XGBoost, association rule mining (Apriori), and interactive data visualization."
+            "Achieved 92.2% Recall on the final capstone evaluation — strategically prioritized to minimize missed at-risk students.",
+            "Shipped a full-stack Flask, React 18, TypeScript, TailwindCSS, and Supabase/PostgreSQL dashboard analyzing 47 socioeconomic variables without data leakage, Recharts analytics, XGBoost, Logistic Regression, and Apriori association rules.",
           ],
-          skills: ["Python", "scikit-learn", "XGBoost", "Apriori Association Rules", "Data Mining", "Pandas"]
-        }
-      ]
+          skills: ["Python", "Flask", "React", "TypeScript", "Supabase", "XGBoost", "Apriori", "Data Mining"],
+        },
+      ],
     },
     education: {
       sectionTag: "ACADEMIC BACKGROUND & HONORS",
       title: "Education &",
-      titleHighlight: "Certifications",
-      subtitle: "Formal academic training in Artificial Intelligence and Information Technology alongside international hackathons.",
+      titleHighlight: "Honors",
+      subtitle: "Verified official university transcripts, regulated-banking awards, and global hackathons across AI and Web3.",
       degreesTitle: "Academic Degrees",
-      certificationsTitle: "Hackathons & Certifications",
+      certificationsTitle: "Awards, Hackathons & Certifications",
       degrees: [
         {
           id: "viu-master",
-          degree: "Master's Degree in Artificial Intelligence",
+          degree: "Master's Degree in Artificial Intelligence (60 ECTS)",
           institution: "Universidad Internacional de Valencia (VIU)",
           location: "Online",
-          period: "June 2026 – Present",
-          description: "Specializing in advanced AI algorithms, deep machine learning architectures, neural networks, computer vision, and intelligent system applications.",
-          tag: "Master's Degree"
+          period: "Apr 2026 – Present (Expected 2027)",
+          description:
+            "Official 2026-27-ABR cohort — Escuela Superior de Ingeniería, Ciencia y Tecnología. Completed 18/60 ECTS so far with Master's Thesis (TFM, 12 ECTS) currently in progress.",
+          tag: "Master's (In Progress)",
+          metrics: [
+            "Weighted GPA: 8.87 / 10",
+            "Mathematics for AI: 9.6 / 10",
+            "Optimization Algorithms: 9.3 / 10",
+            "Approximate Reasoning: 7.7 / 10",
+          ],
         },
         {
           id: "uleam-bachelor",
-          degree: "Bachelor's Degree in Information Technology",
+          degree: "Bachelor's Degree in Information Technology Engineering",
           institution: "Universidad Laica Eloy Alfaro de Manabí (ULEAM)",
           location: "Manta, Ecuador",
-          period: "2021 – Feb 2026",
-          description: "Comprehensive software engineering, distributed systems, database architectures, networking, and applied computer science.",
-          tag: "Bachelor's Degree"
+          period: "2021 – Mar 2026",
+          description:
+            "Ingeniero en Tecnologías de la Información (coursework completed Feb 2026; degree conferred Mar 16, 2026). Full engineering training in distributed systems, software engineering, databases, networking, and AI.",
+          tag: "Bachelor's Degree",
+          metrics: [
+            "45 / 45 Subjects Passed (100%)",
+            "Written Thesis: 10 / 10",
+            "Oral Defense: 10 / 10",
+          ],
         },
         {
           id: "manta-highschool",
@@ -369,239 +445,437 @@ export const translations: Record<Language, TranslationContent> = {
           institution: "Unidad Educativa Fiscal Manta",
           location: "Manta, Ecuador",
           period: "2015 – 2021",
-          description: "Foundational coursework in computer systems, programming logic, database administration, and hardware maintenance.",
-          tag: "Diploma"
-        }
+          description:
+            "Foundational coursework in computer systems, programming logic, database administration, and hardware maintenance.",
+          tag: "Diploma",
+        },
       ],
       certifications: [
         {
-          title: "Sui Overflow Hackathon 2026 Participant",
-          issuer: "Sui Foundation • Entertainment Track (Cardjoybday & DeepUrge)",
-          date: "2026",
-          type: "hackathon"
+          title: "2nd Place — Banco Guayaquil HackIAthon 2026",
+          issuer: "Grand Final • Team 05 AI Engineer (48 of 692 applicants) • Microsoft, ESPOL, VIAMATICA, Kruger, Telconet",
+          date: "Oct 2026",
+          type: "award",
         },
         {
-          title: "ETH Lima Hackathon 2026 Participant",
+          title: "Supabase Builder Day Manta",
+          issuer: "Global 14-city 90-min build event • YetiPure showcase",
+          date: "Dec 2026",
+          type: "hackathon",
+        },
+        {
+          title: "CLAY Hackathon III",
+          issuer: "YetiPure — Proof of Purity (Sui Move 2024 + Walrus)",
+          date: "Dec 2026",
+          type: "hackathon",
+        },
+        {
+          title: "Colosseum Hackathon (Solana)",
+          issuer: "Nodus — Zero-custody private data layer (Solana Devnet + Walrus)",
+          date: "Oct 2026",
+          type: "hackathon",
+        },
+        {
+          title: "ETH Lima Hackathon 2026",
           issuer: "Ethereum Lima • Arbitrum Advanced Track (Lexius Pay)",
-          date: "2026",
-          type: "hackathon"
+          date: "Aug 2026",
+          type: "hackathon",
         },
         {
-          title: "XGBoost Algorithm Specialist",
+          title: "Sui Overflow Hackathon 2026",
+          issuer: "Sui Foundation • Entertainment Track (Cardjoybday & DeepUrge)",
+          date: "May 2026",
+          type: "hackathon",
+        },
+        {
+          title: "XGBoost & Apriori Association Rules",
           issuer: "Great Learning Academy",
           date: "Certified",
-          type: "certification"
+          type: "certification",
         },
         {
-          title: "Advanced English C1 Level Certification",
+          title: "Advanced English C1 Certification",
           issuer: "Oxford Institute",
           date: "Fluent C1",
-          type: "language"
-        }
-      ]
+          type: "language",
+        },
+      ],
     },
     projects: {
-      sectionTag: "PORTFOLIO & OPEN SOURCE",
+      sectionTag: "PUBLIC REPOSITORIES & OPEN SOURCE",
       title: "Featured",
       titleHighlight: "Engineering Projects",
-      subtitle: "Open-source Go packages, industrial IoT protocols, hackathon dApps on Sui & Arbitrum, and production AI platforms.",
+      subtitle: "Verified public projects across Web3 (Sui, Walrus, Solana, Arbitrum), agentic & clinical AI, and 5 Go libraries live on pkg.go.dev.",
       filterAll: "All Projects",
-      filterWeb3: "Sui & Web3",
-      filterAI: "AI & ML",
-      filterBackend: "Backend & Systems",
-      viewGithub: "View GitHub Profile",
+      filterWeb3: "Web3 & Chains",
+      filterAI: "Agentic AI & ML",
+      filterBackend: "Go & Industrial IoT",
+      viewGithub: "GitHub Profile",
       liveDemo: "Live App",
+      showcaseLabel: "Builder Day",
+      demoVideo: "Demo Video",
       sourceCode: "Source Code",
       packageRegistry: "pkg.go.dev",
+      goStripTitle: "Published Go Libraries on pkg.go.dev",
+      goStripSubtitle: "5 live, MIT-licensed Go modules — click any card to inspect docs",
+      goPackages: [
+        {
+          name: "sri-ec",
+          summary: "Ecuador SRI e-invoicing, PKCS#12 RC2 transcoding, XAdES-BES & SOAP",
+          tag: "3★ • Cryptography",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/sri-ec",
+        },
+        {
+          name: "sma-modbus-go",
+          summary: "Zero-dep Modbus TCP client & SSE daemon for SMA solar inverters",
+          tag: "Solar • Port 502",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/sma-modbus-go",
+        },
+        {
+          name: "go-modbus-softregis",
+          summary: "Modbus RTU Func 0x14 ring-buffer & deadman watchdog for cold storage",
+          tag: "RTU • Industrial",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/go-modbus-softregis",
+        },
+        {
+          name: "go-tracksolidpro",
+          summary: "Thread-safe SDK for Tracksolid Pro v2.7.14 GPS & dashcam video API",
+          tag: "Fleet • OAuth2",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/go-tracksolidpro",
+        },
+        {
+          name: "mailai",
+          summary: "Read-only IMAP (PEEK) → OpenAI-compatible LLM digest & vision chat",
+          tag: "IMAP • LLM",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/mailai",
+        },
+      ],
       items: [
         {
-          id: "sma-modbus-go",
-          title: "sma-modbus-go",
-          category: "Industrial IoT & Go Library",
-          categoryKey: "backend",
-          tagline: "Industrial Modbus TCP Go Client & Real-Time SSE Telemetry Daemon for SMA Solar Inverters",
-          description: "Engineered a production-ready Go library and real-time Server-Sent Events (SSE) streaming daemon for SMA Data Manager M (ennexOS) and photovoltaic inverters over Modbus TCP. Features Big-Endian word decoding (S32/U32/U64), sentinel/NaN error filtering, and automatic gateway Unit ID routing.",
-          stats: ["Modbus TCP Protocol", "Realtime SSE Stream", "S32/U32/U64 Decoders", "SMA Gateway Routing"],
-          tech: ["Go (Golang)", "Modbus TCP", "Industrial IoT", "Server-Sent Events (SSE)", "Hardware Telemetry", "REST API"],
+          id: "yetipure",
+          title: "YetiPure — Proof of Purity",
+          category: "Sui Move 2024 & Walrus App",
+          categoryKey: "web3",
+          tagline: "Global Clean-Water Action Feed with Independent SHA-256, Sui & Walrus Proof Verification",
+          event: "CLAY Hackathon III & Supabase Builder Day Manta (Dec 2026)",
+          description:
+            "Multilingual (8 languages: EN/ES/FR/PT/DE/JA/KO/ZH) community platform piloting in Manta, Ecuador (10 real acts, 23 comments, 10/10 Sui Testnet anchors). Built with Sui Move 2024 soulbound YetiBadge, SuiGrpcClient + SuiGraphQLClient, alias-aware wallet checks, post-quantum account audit, Walrus proofs, Supabase RLS/Realtime, and CSV/JSON open data exports.",
+          stats: ["10/10 Sui Testnet Anchors", "8 Languages Supported", "Post-Quantum Safe Checks", "Supabase RLS + Realtime"],
+          tech: ["TypeScript", "Sui Move 2024", "Walrus", "Sui gRPC/GraphQL", "Supabase", "Open Data CSV/JSON"],
           links: {
-            pkg: "https://pkg.go.dev/github.com/samuelcampozano/sma-modbus-go",
-            github: "https://github.com/samuelcampozano/sma-modbus-go"
+            demo: "https://samuelcampozano.github.io/THE-YETI-app/",
+            showcase: "https://supabase.com/builderday/city/manta/p/yetipure",
+            github: "https://github.com/samuelcampozano/THE-YETI-app",
           },
-          featured: true
+          featured: true,
+        },
+        {
+          id: "nodus",
+          title: "Nodus",
+          category: "Zero-Custody Private Data Layer",
+          categoryKey: "web3",
+          tagline: "Client-Side Encrypted Vault on Walrus Testnet with Solana Devnet Anchor RBAC",
+          event: "Colosseum Hackathon (Solana · Sep–Oct 2026)",
+          description:
+            "Zero-custody control plane and developer API where clients encrypt before upload and retain data keys. Walrus stores ciphertext only while Solana Devnet PDAs + SIWS verify organization/role proofs. Supports ECDH P-256 owner-to-member sharing envelopes, revocation blocking future reads, PostgreSQL tenant isolation, scoped API keys, idempotency, OpenAPI, and nodus-vault/sdk.",
+          stats: ["Zero-Custody Encryption", "Solana Anchor PDAs + SIWS", "ECDH P-256 Envelopes", "OpenAPI + Docker Stack"],
+          tech: ["Solana", "Anchor", "Walrus", "Sui", "PostgreSQL", "OpenAPI", "TypeScript", "Docker"],
+          stars: 2,
+          links: {
+            github: "https://github.com/samuelcampozano/nodus",
+          },
+          featured: true,
+        },
+        {
+          id: "viernes-gym-erp",
+          title: "Viernes Gym ERP",
+          category: "Agent-Native WebMCP ERP",
+          categoryKey: "ai",
+          tagline: "Autonomous Gym Operations & 2D Visual Floor Commander via WebMCP",
+          event: "OpenAI WebMCP Challenge (Aug–Sep 2026)",
+          description:
+            "Transforms gym management into an agent-native workspace powered by document.modelContext.registerTool. AI agents directly manipulate typed in-memory application state across a 5-zone interactive 2D floor plan, class schedule, member churn radar, and live facility telemetry.",
+          stats: ["WebMCP registerTool", "Interactive 2D Floor Plan", "Live Schedule & Churn", "Next.js 15 + React 19"],
+          tech: ["Next.js 15", "React 19", "TypeScript", "WebMCP", "TailwindCSS"],
+          links: {
+            demo: "https://viernes-gym-erp.vercel.app",
+            github: "https://github.com/samuelcampozano/viernes-gym-erp",
+          },
+          featured: true,
         },
         {
           id: "sri-ec",
           title: "sri-ec",
           category: "Open-Source Go Library",
           categoryKey: "backend",
-          tagline: "High-Performance Go Library for Ecuador SRI Electronic Invoicing & Cryptography",
-          description: "Engineered a production-ready Go library solving legacy OpenSSL incompatibilities via PKCS#12 certificate transcoding, XAdES-BES XML DSig digital signing, Modulo 11 access key validation, and native SRI SOAP web service clients.",
-          stats: ["PKCS#12 Transcoder", "XAdES-BES XML DSig", "Modulo 11 Validator", "SOAP Client"],
-          tech: ["Go", "Cryptography", "PKCS#12", "XML DSig", "OpenSSL Legacy", "SOAP"],
+          tagline: "Ecuador SRI Electronic Invoicing, PKCS#12 RC2 Transcoding & XAdES-BES Signing",
+          description:
+            "Production-ready Go library solving legacy OpenSSL incompatibilities behind a clean single-line facade: automated PKCS#12 to RC2 Legacy certificate transcoding, XAdES-BES XML DSig across 6 document types (01–07), zero-alloc 49-digit Modulo 11 access keys, and native SRI SOAP 1.1 clients.",
+          stats: ["PKCS#12 Legacy RC2", "XAdES-BES (01–07)", "49-Digit Modulo 11", "Native SOAP Client"],
+          tech: ["Go", "Cryptography", "PKCS#12", "XML DSig", "SOAP 1.1", "OpenSSL Legacy"],
+          stars: 3,
           links: {
             pkg: "https://pkg.go.dev/github.com/samuelcampozano/sri-ec",
-            github: "https://github.com/samuelcampozano/sri-ec"
+            github: "https://github.com/samuelcampozano/sri-ec",
           },
-          featured: true
-        },
-        {
-          id: "cardjoybday",
-          title: "Cardjoybday",
-          category: "AI-Driven Decentralized dApp",
-          categoryKey: "web3",
-          tagline: "Collaborative AI Birthday Collage dApp on Sui with Walrus Storage",
-          event: "Sui Overflow Hackathon 2026 (Entertainment Track)",
-          description: "Architected a modular component dApp with Next.js 14, TypeScript, and TailwindCSS. Integrated Sui dApp Kit and Walrus decentralized storage alongside generative AI image pipelines for on-chain wish signing and permanent asset storage.",
-          stats: ["Sui Overflow 2026", "Walrus Storage", "Sui dApp Kit", "Generative AI"],
-          tech: ["Next.js 14", "TypeScript", "TailwindCSS", "Sui dApp Kit", "Walrus", "GenAI"],
-          links: {
-            demo: "https://cardjoybday.com",
-            github: "https://github.com/samuelcampozano/cardjoybday"
-          },
-          featured: true
-        },
-        {
-          id: "deepurge",
-          title: "DeepUrge AutoClean Agent",
-          category: "Autonomous Agent & Web3 Storage",
-          categoryKey: "web3",
-          tagline: "Autonomous File Organization Agent with Immutable Walrus Audit Logs on Sui",
-          event: "Sui Overflow Hackathon 2026",
-          description: "Built an autonomous desktop agent for Windows that intelligently categorizes and reorganizes local file structures, anchoring immutable execution audit logs onto Walrus decentralized storage on the Sui network.",
-          stats: ["Autonomous Agent", "Walrus Audit Logs", "Sui Integration", "Desktop Automation"],
-          tech: ["Python", "Walrus Protocol", "Sui Network", "Desktop Automation", "Cryptography"],
-          links: {
-            github: "https://github.com/samuelcampozano/deepurge-autoclean-agent"
-          },
-          featured: false
+          featured: true,
         },
         {
           id: "lexius-pay",
           title: "Lexius Pay",
-          category: "Decentralized Escrow & AI Protocol",
+          category: "P2P Escrow & AI Oracle Protocol",
           categoryKey: "web3",
-          tagline: "Decentralized P2P Escrow & AI Dispute Resolution Protocol on Arbitrum Stylus",
-          event: "ETH Lima Hackathon 2026 – Arbitrum Advanced Track",
-          description: "Architected P2P Escrow smart contracts in Rust (WASM) deployed on Arbitrum Sepolia; implemented on-chain ECDSA signature verification (ecrecover) to validate GPT-4o Vision AI Oracle verdicts, packaged with GCP Cloud Run & Privy SDK.",
-          stats: ["Arbitrum Stylus (Rust)", "GPT-4o Vision Oracle", "ECDSA ecrecover", "Privy Passkeys"],
-          tech: ["Rust (WASM)", "Arbitrum Stylus", "GPT-4o Vision", "GCP Cloud Run", "Privy SDK", "Viem/Wagmi", "Docker"],
+          tagline: "Rust WASM Escrow on Arbitrum Stylus with ECDSA-Verified GPT-4o Vision Mediation",
+          event: "ETH Lima Hackathon 2026 • Arbitrum Advanced",
+          description:
+            "P2P payment-link escrow smart contracts written in Rust (#![no_std]) WASM on Arbitrum Sepolia with on-chain ECDSA ecrecover verifying GPT-4o Vision dispute verdicts. Paired with GCP Cloud Run, Secret Manager, Privy Passkeys, Viem/Wagmi, and GitHub Actions CI/CD.",
+          stats: ["Arbitrum Stylus (Rust)", "ECDSA ecrecover", "GPT-4o Vision Oracle", "Privy Passkeys"],
+          tech: ["Rust WASM", "Arbitrum Stylus", "GPT-4o Vision", "GCP Cloud Run", "Privy SDK", "Viem/Wagmi"],
           links: {
-            github: "https://github.com/samuelcampozano/lexius-pay"
+            github: "https://github.com/samuelcampozano/lexius-pay",
           },
-          featured: true
+        },
+        {
+          id: "cardjoybday",
+          title: "Cardjoybday",
+          category: "AI + Web3 Consumer dApp",
+          categoryKey: "web3",
+          tagline: "Collaborative On-Chain Birthday Cards Powered by Sui, Walrus & FLUX.1",
+          event: "Sui Overflow Hackathon 2026 • Entertainment",
+          description:
+            "Friends sign wishes onto a shared Sui Move 2024.beta object; once finalized, a composite AI card (FLUX.1-schnell) is permanently pinned to Walrus Testnet and sealed to the recipient's address on-chain. Hosted on Google Cloud Run.",
+          stats: ["Move 2024.beta", "Walrus Blob Pinning", "FLUX.1-schnell GenAI", "Sui dApp Kit"],
+          tech: ["Next.js 14", "TypeScript", "@mysten/sui", "Move", "Walrus", "Cloud Run"],
+          links: {
+            github: "https://github.com/samuelcampozano/cardjoybday",
+          },
+        },
+        {
+          id: "deepurge",
+          title: "DeepUrge AutoClean Agent",
+          category: "Autonomous Agent & Walrus",
+          categoryKey: "web3",
+          tagline: "Windows File-Organization Agent with OCR Sorting & Immutable Walrus Audit Logs",
+          event: "x OpenClaw / Sui Agent Hackathon 2026",
+          description:
+            "Autonomous desktop agent monitoring folders via Watchdog, classifying files with OCR/text extraction and image metadata, storing encrypted archives in a Walrus vault, and anchoring integrity logs on Sui Testnet.",
+          stats: ["Watchdog + OCR", "Walrus Vault Storage", "Sui Integrity Anchor", "1-Min Demo Live"],
+          tech: ["Python", "Walrus", "Sui Testnet", "OCR", "Desktop Automation"],
+          links: {
+            video: "https://youtu.be/6JnrVI59Hbc",
+            github: "https://github.com/samuelcampozano/deepurge-autoclean-agent",
+          },
+        },
+        {
+          id: "suiloyal",
+          title: "SuiLoyal",
+          category: "Decentralized Loyalty Platform",
+          categoryKey: "web3",
+          tagline: "Dual-Module Sui Move Cross-Merchant Rewards & NFT Vouchers (v1.7.1)",
+          description:
+            "Cross-merchant loyalty platform leveraging Sui's object model for user-owned points, Bronze-to-Platinum tiers, NFT voucher redemption, P2P transfers, real-time analytics polling, and gas-efficient Move capability patterns deployed on Sui Devnet.",
+          stats: ["Dual-Module Move", "Sui Devnet Live", "NFT Vouchers", "Merchant Analytics"],
+          tech: ["Sui Move", "TypeScript", "React", "TailwindCSS", "Web3"],
+          stars: 2,
+          links: {
+            github: "https://github.com/samuelcampozano/SuiLoyal-Decentralized-Loyalty-Platform",
+          },
+        },
+        {
+          id: "academic-early-warning",
+          title: "Academic Early Warning (SAT)",
+          category: "ML Capstone / TFG (20/20)",
+          categoryKey: "ai",
+          tagline: "ULEAM Degree Thesis — Predicting Socioeconomic Barriers to Student Performance",
+          event: "ULEAM Thesis Defense • 20/20 Perfect Score",
+          description:
+            "Full-stack educational data-mining platform analyzing 47 socioeconomic features without data leakage. Built with Python/Flask, React 18, TypeScript, Recharts, and Supabase/PostgreSQL. Capstone prioritized 92.2% Recall alongside interpretable Logistic Regression, XGBoost, and Apriori rules.",
+          stats: ["Thesis Score: 20/20", "92.2% Recall (TFG)", "47 Socioeconomic Vars", "Flask + React + Supabase"],
+          tech: ["Python", "Flask", "React 18", "TypeScript", "Supabase", "XGBoost", "Apriori"],
+          stars: 2,
+          links: {
+            github: "https://github.com/samuelcampozano/Academic-Early-Warning-System",
+          },
         },
         {
           id: "neuro-risk-logic",
           title: "NeuroRiskLogic",
-          category: "Clinical AI & Healthcare Platform",
+          category: "Clinical AI & MLOps Platform",
           categoryKey: "ai",
-          tagline: "AI Neurological & Neurodevelopmental Risk Assessment Platform",
-          description: "Built clinical risk evaluation models with explainable AI (XAI) output, JWT-authenticated FastAPI RESTful API, automated MLOps pipelines with Prometheus/Grafana real-time telemetry, and GitHub Actions CI/CD.",
-          stats: ["Clinical Explainable AI", "FastAPI + JWT", "Prometheus & Grafana", "MLOps CI/CD"],
-          tech: ["Python", "FastAPI", "scikit-learn", "XGBoost", "Docker", "Prometheus", "Grafana"],
+          tagline: "Interpretable Risk Assessment API Across 18 Clinical & Sociodemographic Factors",
+          description:
+            "End-to-end Random Forest clinical risk platform with JWT-protected FastAPI endpoints, PostgreSQL persistence, dynamic retraining, Bandit security scans, multi-stage Docker images, GitHub Actions CI/CD, and Prometheus/Grafana observability.",
+          stats: ["18 Clinical Factors", "FastAPI + JWT", "Bandit + CI/CD", "Prometheus & Grafana"],
+          tech: ["Python", "FastAPI", "scikit-learn", "PostgreSQL", "Docker", "Prometheus", "Grafana"],
           links: {
-            github: "https://github.com/samuelcampozano/neuro-risk-logic"
+            github: "https://github.com/samuelcampozano/neuro-risk-logic",
           },
-          featured: false
-        }
-      ]
+        },
+        {
+          id: "mailai",
+          title: "mailai",
+          category: "Go Library • Email & LLM",
+          categoryKey: "backend",
+          tagline: "Read-Only IMAP (PEEK) → OpenAI-Compatible LLM Digest & Vision Auto-Switch",
+          description:
+            "Zero-mutation Go library selecting mailboxes read-only with IMAP PEEK so messages are never marked read. Handles MIME soup, quoted-printable/base64, RFC 2047 headers, PDF attachment text extraction, image vision switching, and multi-turn chat across DeepSeek, OpenAI, Ollama, and vLLM.",
+          stats: ["Read-Only PEEK Guarantee", "PDF Text Extraction", "Vision Auto-Switch", "Multi-Turn Chat"],
+          tech: ["Go", "IMAP", "OpenAI-Compatible API", "PDF Parsing", "Vision LLMs"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/mailai",
+            github: "https://github.com/samuelcampozano/mailai",
+          },
+        },
+        {
+          id: "sma-modbus-go",
+          title: "sma-modbus-go",
+          category: "Industrial IoT • Solar",
+          categoryKey: "backend",
+          tagline: "Zero-Dependency Go Modbus TCP Client & SSE Daemon for SMA Solar Inverters",
+          description:
+            "Pure Go standard-library client (~8 MB binary) and standalone HTTP/SSE daemon for SMA Sunny Highpower inverters and Data Manager M (ennexOS) over Port 502. Includes Big-Endian S32/U32/U64 decoding, NaN sentinel filtering, Unit ID gateway routing, and an embedded HTML5 dashboard.",
+          stats: ["Zero External Deps", "SSE Live Streaming", "S32/U32/U64 Decoder", "Embedded Dashboard"],
+          tech: ["Go", "Modbus TCP", "Solar SCADA", "SSE", "REST API"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/sma-modbus-go",
+            github: "https://github.com/samuelcampozano/sma-modbus-go",
+          },
+        },
+        {
+          id: "go-modbus-softregis",
+          title: "go-modbus-softregis",
+          category: "Industrial IoT • Cold Storage",
+          categoryKey: "backend",
+          tagline: "Modbus RTU Function 0x14 Ring-Buffer Recovery & Deadman Watchdog in Go",
+          description:
+            "Industrial refrigeration telemetry package solving USB-to-RS485 serial driver deadlocks with async deadline-guarded Modbus RTU reads, Function 0x14 (Read File Record) circular buffer sync, CRC-16, two's-complement sub-zero decoding, and deadman liveness callbacks.",
+          stats: ["Modbus Func 0x14", "Sub-Zero Decoding", "Anti-Hang Watchdog", "Ring-Buffer Sync"],
+          tech: ["Go", "Modbus RTU", "Serial RS485", "CRC-16", "Watchdog"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/go-modbus-softregis",
+            github: "https://github.com/samuelcampozano/go-modbus-softregis",
+          },
+        },
+        {
+          id: "go-tracksolidpro",
+          title: "go-tracksolidpro",
+          category: "Go SDK • Fleet Telematics",
+          categoryKey: "backend",
+          tagline: "Thread-Safe Golang SDK for Jimi IoT / Tracksolid Pro Open API v2.7.14",
+          description:
+            "Pure stdlib Go SDK for fleet GPS and JC261/JC400 video telematics. Provides thread-safe OAuth2 token caching/refresh, MD5/HMAC alphabetical parameter signing, live RTMP/player streams, geofencing CRUD, mileage reports, and remote engine cutoff/restore commands.",
+          stats: ["Pure Go Stdlib", "OAuth2 Token Cache", "JC261/JC400 Video", "Geofencing & Control"],
+          tech: ["Go", "OAuth2", "MD5/HMAC", "Video Telematics", "GPS Fleet API"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/go-tracksolidpro",
+            github: "https://github.com/samuelcampozano/go-tracksolidpro",
+          },
+        },
+      ],
     },
     skills: {
       sectionTag: "TECHNICAL TOOLKIT",
       title: "Skills & Technical",
       titleHighlight: "Competencies",
-      subtitle: "A battle-tested stack spanning systems programming, industrial IoT, applied AI, decentralized protocols, and scalable cloud infrastructure.",
+      subtitle: "Production-tested stack spanning regulated Agentic AI, Web3 cryptography, Go industrial systems, and cloud-native engineering.",
       categories: [
         {
-          title: "Data Science & AI / ML",
+          title: "Agentic AI, LLMs & Responsible AI",
           icon: "Brain",
           skills: [
-            "Pandas", "NumPy", "scikit-learn", "Matplotlib", "Seaborn", "Plotly",
-            "Supervised & Unsupervised ML", "Random Forest", "XGBoost", "SVM", "K-Means",
-            "DBSCAN", "Apriori (Association Rules)", "ETL Pipelines", "PCA & t-SNE",
-            "Time Series", "MLOps", "Model Explainability (XAI)", "AUC-ROC & Recall Metrics"
-          ]
+            "Microsoft Foundry", "Azure OpenAI", "Azure AI Content Safety", "Function Calling",
+            "Prompt Shields & Guardrails", "Human-in-the-Loop", "LOPDP Privacy", "WebMCP",
+            "RAG", "GPT-4o Vision", "DeepSeek / Ollama / vLLM", "FLUX.1 GenAI", "MLOps",
+          ],
         },
         {
           title: "Blockchain & Web3 Ecosystems",
           icon: "Blocks",
           skills: [
-            "Sui Network", "Move Language", "Sui dApp Kit", "Walrus Decentralized Storage",
-            "Rust (WASM, #![no_std])", "Arbitrum Stylus", "Smart Contracts", "DeFi Protocols",
-            "Tokenization", "zkLogin", "Privy SDK (Passkeys)", "Viem / Wagmi", "ECDSA Cryptography"
-          ]
+            "Sui Move 2024", "SuiGrpcClient / GraphQL", "Walrus Storage", "Sui dApp Kit",
+            "Solana (SIWS, Anchor PDAs)", "Rust (WASM, #![no_std])", "Arbitrum Stylus",
+            "zkLogin", "Privy Passkeys", "Viem / Wagmi", "Post-Quantum Alias Checks",
+          ],
         },
         {
-          title: "Backend, Systems & Industrial IoT",
+          title: "Backend, Go & Industrial IoT",
           icon: "Server",
           skills: [
-            "Go (Golang)", "Modbus TCP Protocol", "Industrial IoT & SCADA", "Server-Sent Events (SSE)",
-            "Python (FastAPI, Flask)", "Node.js (Express)", "RESTful APIs", "JWT Authentication",
-            "OAuth2", "PKCS#12 & Cryptography", "XAdES-BES XML DSig", "SOAP Web Services",
-            "Microservices Architecture"
-          ]
+            "Go (Golang)", "Modbus TCP / RTU", "Function 0x14", "SMA Solar & SCADA",
+            "Tracksolid Pro SDK", "Server-Sent Events (SSE)", "IMAP (PEEK)",
+            "Python (FastAPI, Flask)", "Node.js (Express)", "REST & OpenAPI", "SOAP 1.1", "JWT / OAuth2",
+          ],
         },
         {
           title: "Frontend & Modern Web",
           icon: "Layout",
           skills: [
-            "React", "Next.js 14/15/16", "TypeScript", "TailwindCSS",
-            "Responsive Web Design", "Framer Motion", "Redux", "Context API"
-          ]
+            "React 18/19", "Next.js 14/15/16", "TypeScript", "JavaScript (ES6+)",
+            "TailwindCSS", "Framer Motion", "Recharts", "Responsive Design", "i18n (8 Languages)",
+          ],
         },
         {
-          title: "Databases & Storage",
+          title: "Data Science, ML & Databases",
           icon: "Database",
           skills: [
-            "PostgreSQL", "MySQL", "MongoDB", "Prisma ORM", "SQLAlchemy",
-            "Query Optimization", "Relational Database Design"
-          ]
+            "PostgreSQL", "Supabase (RLS, Realtime)", "MySQL", "MongoDB", "SQLAlchemy / Prisma",
+            "pandas & NumPy", "scikit-learn", "XGBoost", "Random Forest", "Apriori Rules",
+            "Recall / AUC-ROC", "ETL Pipelines", "Explainable AI (XAI)",
+          ],
         },
         {
-          title: "DevOps, Cloud & Observability",
+          title: "DevOps, Cloud & Security",
           icon: "Cloud",
           skills: [
-            "Docker", "Docker Compose", "CI/CD (GitHub Actions)", "Git", "GCP Cloud Run",
-            "GCP Secret Manager", "Prometheus", "Grafana", "Structured Logging", "AWS/Azure Fundamentals"
-          ]
-        }
-      ]
+            "Docker & Compose", "GitHub Actions CI/CD", "Azure DevOps", "GCP Cloud Run",
+            "GCP Secret Manager", "Microsoft Entra ID", "Prometheus & Grafana", "Bandit",
+            "AES-256-GCM", "ECDH P-256", "ECDSA ecrecover", "PKCS#12 / XAdES-BES",
+          ],
+        },
+      ],
     },
     contact: {
       sectionTag: "LET'S COLLABORATE",
       title: "Let's Build Something",
       titleHighlight: "Extraordinary",
-      subtitle: "Interested in collaborating on industrial IoT systems, AI platforms, Sui/Web3 decentralized applications, or enterprise software architecture? Reach out today.",
+      subtitle: "Hiring for AI Engineer, Blockchain Developer, or Software Architect roles — or collaborating on Go/IoT and Web3 systems? Reach out directly.",
       infoTitle: "Direct Channels",
       emailLabel: "Email Address",
       phoneLabel: "Phone / WhatsApp",
       locationLabel: "Location",
-      availabilityLabel: "Availability",
+      availabilityTitle: "Available for Opportunities",
+      availabilityNote: "Open to remote worldwide full-time/part-time roles, AI/Web3 consulting, and high-reliability Go/systems architecture.",
+      cvTracksTitle: "Download Role-Specific CV (PDF):",
+      cvTracks: [
+        { label: "General (EN)", href: "/Samuel_Campozano_Lopez_CV.pdf" },
+        { label: "Web3 (EN)", href: "/Samuel_Campozano_Lopez_CV_Frontend_Web3.pdf" },
+        { label: "Data & AI (EN)", href: "/Samuel_Campozano_Lopez_CV_Data_Analytics.pdf" },
+      ],
       form: {
         nameLabel: "Your Name",
-        namePlaceholder: "John Doe",
+        namePlaceholder: "Jane Doe",
         emailLabel: "Your Email",
-        emailPlaceholder: "john@example.com",
+        emailPlaceholder: "jane@company.com",
         subjectLabel: "Subject",
-        subjectPlaceholder: "Industrial IoT / Web3 Architecture / AI Project",
+        subjectPlaceholder: "AI Engineer / Web3 Protocol / Go Architecture",
         messageLabel: "Message",
-        messagePlaceholder: "Describe your project, goals, or inquiry...",
-        submitBtn: "Send Message",
-        submitting: "Sending Message...",
-        successMessage: "Thank you! Your message has been prepared.",
-        errorMessage: "Something went wrong. Please try again or email directly.",
+        messagePlaceholder: "Describe your role, project, or inquiry...",
+        submitBtn: "Open Email Draft",
+        submitting: "Preparing Draft...",
+        successMessage: "Draft opened in your email client!",
+        mailtoNote: "Opens your default email client pre-addressed to samuelco860@gmail.com.",
         nameRequired: "Please enter your name",
         emailRequired: "Please enter your email",
         emailInvalid: "Please enter a valid email address",
         subjectRequired: "Please enter a subject",
         messageRequired: "Please enter your message",
-      }
+      },
     },
     footer: {
       rights: "All rights reserved.",
-      builtWith: "Crafted with Next.js, TypeScript, TailwindCSS & Framer Motion • Emulating Sui Aesthetics",
+      builtWith: "Built with Next.js 16, TypeScript, Tailwind CSS v4 & Framer Motion • Sui-Inspired Aesthetic",
       backToTop: "Back to top",
-    }
+    },
   },
   es: {
     nav: {
@@ -614,180 +888,228 @@ export const translations: Record<Language, TranslationContent> = {
       resumeBtn: "CV",
     },
     hero: {
-      badge: "Constructor Sui & Web3 • Arquitecto de Sistemas & IA",
+      badge: "2.º Lugar • HackIAthon Banco Guayaquil 2026",
       greeting: "Hola, soy",
       name: "Samuel S. Campozano López",
-      title: "Lead Software Engineer • Arquitecto de Software • Especialista en IA & Blockchain",
+      title: "Ingeniero de IA • Desarrollador Blockchain • Arquitecto de Software",
       roles: [
-        "Lead Software Engineer",
-        "Arquitecto de Software",
-        "Desarrollador en Go & Sistemas",
-        "Especialista en IA & Blockchain",
-        "Desarrollador Sui Move & Web3",
-        "Científico de Datos & MLOps"
+        "Ingeniero de IA & Sistemas Agénticos",
+        "Desarrollador Blockchain (Sui · Solana · Rust)",
+        "Lead Software Architect",
+        "Ingeniero Go & IoT Industrial",
+        "MLOps & IA Clínica",
       ],
-      bio: "Diseñando y desarrollando sistemas de misión crítica: desde telemetría IoT industrial y ERPs en Go, hasta pipelines de IA clínica en Python y protocolos descentralizados en Sui y Arbitrum.",
+      bio: "Ingeniero en Tecnologías de la Información construyendo IA agéntica auditable (Microsoft Foundry / Azure OpenAI), protocolos descentralizados en Sui, Walrus, Solana y Arbitrum, ERPs corporativos en Go y librerías de IoT industrial.",
       viewProjects: "Ver Proyectos",
       downloadCV: "Descargar CV (ES)",
       contactMe: "Contáctame",
+      highlights: [
+        "Microsoft Foundry · IA Responsable",
+        "Sui Move · Walrus · Solana",
+        "5 Librerías Go en pkg.go.dev",
+        "Máster IA (VIU) · 8,87/10",
+      ],
       location: "Manta, Manabí, Ecuador",
-      status: "Disponible para roles de alto impacto y consultoría Web3",
+      status: "Disponible para remoto global y roles de alto impacto",
       cvUrl: "/Samuel_Campozano_Lopez_CV_Espanol.pdf",
     },
     about: {
-      sectionTag: "ARQUITECTO & DESARROLLADOR",
-      title: "Ingeniería de Inteligencia Escalable &",
+      sectionTag: "ARQUITECTO & CONSTRUCTOR",
+      title: "Ingeniería de IA Auditable y",
       titleHighlight: "Sistemas Descentralizados",
-      p1: "Soy Lead Software Engineer y Arquitecto de Software especializado en Inteligencia Artificial y tecnologías Blockchain, actualmente cursando una Maestría en Inteligencia Artificial en la Universidad Internacional de Valencia (VIU).",
-      p2: "En Manacripex Cía. Ltda., lideré el diseño arquitectónico e implementé el 95% de un ERP corporativo en Go, PostgreSQL y React desde cero, reemplazando con éxito el software contable y operativo legacy en plantas de procesamiento industrial. En código abierto, desarrollo librerías especializadas en Go que van desde facturación electrónica y criptografía hasta telemetría Modbus TCP industrial para inversores solares.",
-      p3: "Como pionero Web3 en la red Sui, desarrollo contratos inteligentes orientados a recursos en el lenguaje Move y dApps que aprovechan zkLogin, almacenamiento descentralizado Walrus y Arbitrum Stylus Rust WASM.",
+      photoCaption: "Ingeniero de IA · Blockchain Dev · Arquitecto",
+      p1: "Soy Ingeniero en Tecnologías de la Información (ULEAM, 2026; tesis 20/20) y curso la Maestría en Inteligencia Artificial en la Universidad Internacional de Valencia (VIU, media ponderada 8,87/10 en los primeros 18/60 ECTS). En octubre de 2026 obtuve el 2.º Lugar en la Gran Final del HackIAthon 2026 de Banco Guayaquil (48 finalistas de 692 postulantes) como AI Engineer diseñando arquitecturas agénticas para banca regulada.",
+      p2: "En Manacripex Cía. Ltda. diseñé e implementé el 95 % del núcleo de un ERP corporativo full-stack (Go, PostgreSQL, React) desde cero, incluyendo consultas con LLM en lenguaje natural e integración con la API oficial de WhatsApp Business. En código abierto mantengo cinco librerías Go activas en pkg.go.dev: criptografía SRI, telemetría Modbus solar/frigorífica, telemática vehicular y resumen de correo IMAP con LLM.",
+      p3: "En Web3 construyo sistemas verificables y centrados en privacidad: YetiPure (Sui Move 2024, pruebas Walrus y verificación post-cuántica — CLAY Hackathon III y Supabase Builder Day Manta), Nodus (bóveda zero-custody en Walrus y PDAs de Solana Devnet), Lexius Pay (Arbitrum Stylus Rust WASM + GPT-4o Vision), Cardjoybday, DeepUrge y SuiLoyal.",
       stats: {
-        stat1: { value: "95%", label: "Núcleo ERP Creado", sub: "Go, Postgres y React desde cero" },
-        stat2: { value: "92.2%", label: "Recall Rate", sub: "Modelo predictivo de alerta temprana" },
-        stat3: { value: "120K+", label: "TPS Capacidad", sub: "Smart contracts Move sobre red Sui" },
-        stat4: { value: "C1", label: "Inglés Avanzado", sub: "Certificado Oxford Institute" },
+        stat1: { value: "2.º", label: "HackIAthon 2026", sub: "Gran Final • 48 de 692 postulantes" },
+        stat2: { value: "95%", label: "Núcleo ERP Creado", sub: "Go, PostgreSQL y React desde cero" },
+        stat3: { value: "5", label: "Librerías Go Live", sub: "Publicadas e indexadas en pkg.go.dev" },
+        stat4: { value: "8,87", label: "Media Máster IA / 10", sub: "VIU • Tesis ULEAM 20/20" },
       },
       competenciesTitle: "Competencias Profesionales Clave",
       competencies: [
         {
-          title: "Comunicación Técnica & Reportes Ejecutivos",
-          description: "Capacidad para traducir conceptos complejos de ingeniería y datos en lenguaje claro e informes técnicos ejecutivos.",
-          iconName: "FileText"
+          title: "IA Responsable y Auditable",
+          description: "Function calling acotado, esquemas JSON estrictos, revisión human-in-the-loop y guardrails alineados a la LOPDP.",
+          iconName: "ShieldCheck",
         },
         {
-          title: "Liderazgo de Producto & Ciclo Completo",
-          description: "Gestión end-to-end del ciclo de vida de software: desde el diseño arquitectónico hasta la estabilización hypercare y adopción.",
-          iconName: "ShieldCheck"
+          title: "Propiedad de Producto End-to-End",
+          description: "Ciclo completo desde la arquitectura y smart contracts hasta hypercare en planta y capacitación a usuarios.",
+          iconName: "Cpu",
         },
         {
-          title: "Resolución Sistemática de Problemas",
-          description: "Pensamiento analítico, debugging sistemático y optimización de procesos operativos bajo estricta presión en producción.",
-          iconName: "Cpu"
+          title: "Comunicación Técnica",
+          description: "Traducir arquitectura compleja, criptografía y ML en reportes ejecutivos y defensas ante jurados.",
+          iconName: "FileText",
         },
         {
-          title: "Aprendizaje Continuo & Docencia",
-          description: "Autodidacta, lectura constante de documentación técnica, participación en comunidades open-source y docencia comunitaria.",
-          iconName: "Sparkles"
-        }
+          title: "Aprendizaje y Código Abierto",
+          description: "Publicación de librerías documentadas, prototipos de hackathon y apps multilingües con pruebas reproducibles.",
+          iconName: "Sparkles",
+        },
       ],
-      languagesTitle: "Idiomas & Comunicación",
+      languagesTitle: "Idiomas y Comunicación",
       languages: [
         { name: "Español", level: "Nativo", percent: 100 },
-        { name: "Inglés", level: "C1 Avanzado - Fluido (Oxford Institute)", percent: 90 },
+        { name: "Inglés", level: "C1 Avanzado (Oxford Institute)", percent: 90 },
         { name: "Portugués", level: "Intermedio", percent: 60 },
-        { name: "Francés", level: "Básico (en aprendizaje)", percent: 30 },
-      ]
+        { name: "Francés", level: "Básico (En aprendizaje)", percent: 30 },
+      ],
+      recommendation: {
+        label: "Recomendación en LinkedIn • Tutor de Tesis ULEAM",
+        quote:
+          "Tuve el privilegio de ser el tutor de tesis de Samuel Campozano en la Universidad Laica Eloy Alfaro de Manabí. Durante el desarrollo de su proyecto, enfocado en modelos de aprendizaje automático para el sector educativo, Samuel demostró un compromiso excepcional y una gran habilidad para la investigación. Su trabajo es meticuloso y responsable, con una sólida proyección profesional. Además de su destreza técnica, destaca por su excelente actitud social y su fluidez en inglés, cualidades que lo convierten en un candidato con un futuro brillante en el mundo de la tecnología.",
+        author: "Dr. Jorge Iván Pincay Ponce",
+        role: "Doctor en Ciencias Informáticas • Docente ULEAM",
+        date: "Sep 2025",
+      },
     },
     experience: {
       sectionTag: "TRAYECTORIA PROFESIONAL",
       title: "Experiencia",
       titleHighlight: "Profesional",
-      subtitle: "Experiencia comprobada en arquitectura de sistemas corporativos, soluciones clínicas de IA y plataformas Web3 descentralizadas.",
+      subtitle: "Entregas verificadas en IA agéntica bancaria, ERPs corporativos, ML clínico, protocolos Web3 y sistemas de TI.",
       present: "Actualidad",
       items: [
+        {
+          id: "hackiathon-2026",
+          role: "AI Engineer — Grupo 05",
+          company: "Banco Guayaquil — HackIAthon 2026",
+          location: "Guayaquil, Ecuador",
+          period: "Oct 2026",
+          type: "2.º Lugar • Gran Final",
+          description:
+            "2.º lugar general en la Gran Final tras ser seleccionado entre 48 finalistas de 692 postulantes nacionales (top 6,9 %), junto a Microsoft, VIAMATICA, ESPOL, Kruger y Telconet.",
+          highlights: [
+            "Diseñé la arquitectura de IA agéntica empresarial sobre Microsoft Foundry (Azure AI Foundry) / Azure OpenAI con hilos con estado, function calling acotado y contratos JSON estrictos.",
+            "Implementé guardrails de IA responsable: Azure AI Content Safety (Prompt Shields), control de alucinaciones, validación de salidas, trazabilidad, human-in-the-loop y Microsoft Entra ID.",
+            "Alineé el tratamiento y enmascaramiento de datos sensibles con la Ley Orgánica de Protección de Datos Personales (LOPDP) para banca regulada.",
+            "Coordiné contratos de API/JSON junto a Arquitectura, Full Stack y DevOps en Azure DevOps y GitHub Copilot Business, defendiendo la propuesta ante el jurado ejecutivo (entorno con NDA).",
+          ],
+          skills: ["Microsoft Foundry", "Azure OpenAI", "IA Agéntica", "Content Safety", "Function Calling", "LOPDP", "Human-in-the-Loop", "Azure DevOps"],
+        },
         {
           id: "manacripex",
           role: "Lead Software Engineer / Arquitecto de Software",
           company: "Manacripex Cía. Ltda.",
           location: "Manta, Manabí, Ecuador",
-          period: "Finales de 2025 – Actualidad",
+          period: "Nov 2025 – Actualidad",
           type: "Tiempo Completo",
-          description: "Lideré el diseño arquitectónico e implementé el 95% del núcleo de un ERP corporativo full-stack (Go, PostgreSQL, React) desde cero, reemplazando por completo el software contable y operativo legacy.",
+          description:
+            "Lideré la arquitectura e implementé el 95 % del núcleo de un ERP corporativo full-stack (Go, PostgreSQL, React) desde cero, reemplazando software contable y operativo legacy.",
           highlights: [
-            "Lideré el diseño arquitectónico e implementé el 95 % del núcleo de un ERP corporativo full-stack (Go, PostgreSQL, React) desde cero.",
-            "Dirigí la fase de lanzamiento, estabilización (Hypercare) y adopción del producto en las plantas físicas, garantizando integridad de datos en tiempo real.",
-            "Colaboré con el equipo de DevOps en despliegues en producción, túneles de red segura e integración de mensajería empresarial con la API oficial de Meta / WhatsApp Business.",
-            "Definí el roadmap tecnológico a largo plazo: bases para la futura app móvil corporativa e integración de modelos de Computer Vision en cámaras de seguridad."
+            "Arquitecturé y desplegué el 95 % del núcleo del ERP en Go, PostgreSQL y React para operaciones industriales y procesos contables.",
+            "Integré una solución con LLM para consultas en lenguaje natural y generación automática de gráficos sobre datos corporativos.",
+            "Dirigí el lanzamiento, estabilización (Hypercare) y adopción en plantas físicas, asegurando integridad en tiempo real y capacitando a jefes de área.",
+            "Colaboré con DevOps en despliegues en producción, túneles seguros, CI/CD y mensajería con la API oficial de Meta / WhatsApp Business; definí el roadmap móvil y de Computer Vision en planta.",
           ],
-          skills: ["Go", "PostgreSQL", "React", "Docker", "DevOps", "WhatsApp Business API", "Computer Vision Roadmap"]
+          skills: ["Go", "PostgreSQL", "React", "LLMs", "Docker", "DevOps", "WhatsApp Business API", "Arquitectura ERP"],
+        },
+        {
+          id: "suiloyal",
+          role: "Desarrollador Blockchain",
+          company: "SuiLoyal — Plataforma de Lealtad Descentralizada",
+          location: "Remoto / Código Abierto",
+          period: "Ago 2025 – Dic 2025",
+          type: "Proyecto Open Source",
+          description:
+            "Arquitecturé y desarrollé una plataforma de lealtad multi-comercio sobre Sui usando contratos Move de doble módulo y panel en React + TypeScript.",
+          highlights: [
+            "Diseñé smart contracts Move orientados a recursos con patrones de capacidades, eficientes en gas y desplegados en Sui Devnet.",
+            "Implementé recompensas tokenizadas, cupones NFT, niveles Bronze a Platinum, analítica en tiempo real y patrones zkLogin.",
+            "Gestioné versionado semántico (v1.7.1), TypeScript en modo estricto y documentación de integración.",
+          ],
+          skills: ["Sui Blockchain", "Lenguaje Move", "Smart Contracts", "TypeScript", "React", "Tokenización", "zkLogin"],
         },
         {
           id: "instituto-neurociencias",
           role: "Practicante en Bioinformática y Ciencia de Datos",
-          company: "Instituto de Neurociencias – ULEAM",
+          company: "Instituto de Neurociencias — ULEAM",
           location: "Manta, Ecuador",
-          period: "Enero 2025 – Agosto 2025",
+          period: "Ene 2025 – Ago 2025",
           type: "Pasantía",
-          description: "Diseñé e implementé NeuroRiskLogic, plataforma de IA para evaluación de riesgo de trastornos del neurodesarrollo, abarcando todo el ciclo de vida.",
+          description:
+            "Diseñé e implementé NeuroRiskLogic, plataforma de IA para evaluar el riesgo de alteraciones en el neurodesarrollo a partir de 18 factores clínicos y sociodemográficos.",
           highlights: [
-            "Construí pipelines automatizados de limpieza y validación sobre datasets clínicos y sociodemográficos multifactor.",
-            "Desarrollé una API REST completa con FastAPI, autenticación JWT y documentación automática (Swagger/OpenAPI).",
-            "Establecí un pipeline MLOps con reentrenamiento automático, monitoreo en tiempo real (Prometheus / Grafana) y CI/CD con GitHub Actions.",
-            "Implementé capa de explicabilidad del modelo (XAI) para generar recomendaciones interpretables destinadas a profesionales de la salud."
+            "Construí pipelines ETL automatizados de limpieza y validación sobre datasets clínicos multifactor sin requerir diagnóstico explícito.",
+            "Desarrollé una API REST con FastAPI, autenticación JWT, Swagger/OpenAPI, persistencia PostgreSQL y recomendaciones interpretables con Random Forest.",
+            "Establecí reentrenamiento automático, escaneo de seguridad con Bandit, builds Docker multi-etapa, CI/CD con GitHub Actions y monitoreo en Prometheus/Grafana.",
           ],
-          skills: ["Python", "FastAPI", "scikit-learn", "MLOps", "Prometheus", "Grafana", "GitHub Actions", "Explainable AI"]
-        },
-        {
-          id: "suiloyal",
-          role: "Desarrollador Blockchain & Arquitecto",
-          company: "SuiLoyal – Plataforma de Lealtad Descentralizada",
-          location: "Remoto / Proyecto",
-          period: "Octubre 2025 – Actualidad",
-          type: "Proyecto / Fundador",
-          description: "Arquitecturé y desarrollé una plataforma de lealtad descentralizada sobre Sui blockchain utilizando el lenguaje Move.",
-          highlights: [
-            "Diseñé contratos inteligentes orientados a recursos en Move con seguridad integrada para la gestión segura de tokens.",
-            "Implementé un sistema de recompensas tokenizadas cross-platform que mejora la interoperabilidad y el control del usuario.",
-            "Resolví la fragmentación de programas de lealtad tradicionales mediante arquitectura descentralizada (Move, Sui, zkLogin)."
-          ],
-          skills: ["Sui Blockchain", "Lenguaje Move", "Smart Contracts", "zkLogin", "Tokenización", "DeFi"]
+          skills: ["Python", "FastAPI", "Random Forest", "PostgreSQL", "MLOps", "Prometheus", "Grafana", "GitHub Actions", "Docker"],
         },
         {
           id: "kontiki",
           role: "Practicante en TI",
-          company: "Kontiki S.A. – Turismo Boutique",
+          company: "Kontiki S.A. — Turismo Boutique",
           location: "Ecuador",
-          period: "Septiembre 2024 – Diciembre 2024",
+          period: "Sep 2024 – Dic 2024",
           type: "Pasantía",
-          description: "Realicé análisis y levantamiento de la infraestructura tecnológica de la embarcación turística de lujo.",
+          description:
+            "Auditoría de infraestructura tecnológica, optimización de comunicaciones internas y soporte electrónico en embarcaciones turísticas de lujo.",
           highlights: [
-            "Realicé análisis y levantamiento de la infraestructura tecnológica de la embarcación turística.",
-            "Configuré, mantuve y optimicé sistemas de comunicación interna y telecomunicaciones.",
-            "Brindé soporte preventivo en sistemas electrónicos y resolución de problemas técnicos en entorno operativo real."
+            "Levanté y documenté la infraestructura tecnológica y topología de red a bordo.",
+            "Configuré, mantuve y optimicé sistemas internos de comunicaciones y telecomunicaciones.",
+            "Brindé mantenimiento electrónico preventivo y soporte técnico en entorno operativo real.",
           ],
-          skills: ["Infraestructura de Red", "Telecomunicaciones", "Auditoría de Hardware", "Soporte Técnico"]
+          skills: ["Infraestructura de Red", "Telecomunicaciones", "Auditoría de Hardware", "Soporte Técnico"],
         },
         {
           id: "juan-montalvo",
-          role: "Proyecto de Titulación (Concluido y Defendido con Éxito)",
+          role: "Trabajo de Fin de Grado (TFG) — Nota 20/20",
           company: "Unidad Educativa Fiscomisional Juan Montalvo",
           location: "Manta, Ecuador",
-          period: "2024 – Febrero 2026",
-          type: "Investigación / Titulación",
-          description: "Desarrollé un modelo predictivo de alerta temprana para la detección de barreras socioeconómicas que afectan el rendimiento estudiantil.",
+          period: "2024 – Feb 2026",
+          type: "Tesis ULEAM",
+          description:
+            "Sistema de Alerta Temprana Académica (SAT) para detectar barreras socioeconómicas que afectan el rendimiento estudiantil (trabajo escrito 10/10, sustentación oral 10/10).",
           highlights: [
-            "Alcancé un Recall del 92.2 % — métrica priorizada estratégicamente para maximizar la identificación oportuna de estudiantes en riesgo.",
-            "Apliqué técnicas avanzadas de minería de datos: Python, scikit-learn, pandas, XGBoost, algoritmos de asociación (Apriori) y visualización interactiva."
+            "Recall de 92,2 % en la evaluación final de titulación — métrica priorizada para maximizar la detección oportuna de estudiantes en riesgo.",
+            "Plataforma full-stack en Flask, React 18, TypeScript, TailwindCSS y Supabase/PostgreSQL analizando 47 variables socioeconómicas sin fuga de datos, paneles Recharts, XGBoost, Regresión Logística y reglas Apriori.",
           ],
-          skills: ["Python", "scikit-learn", "XGBoost", "Algoritmos Apriori", "Minería de Datos", "Pandas"]
-        }
-      ]
+          skills: ["Python", "Flask", "React", "TypeScript", "Supabase", "XGBoost", "Apriori", "Minería de Datos"],
+        },
+      ],
     },
     education: {
-      sectionTag: "FORMACIÓN Y LOGROS",
-      title: "Educación &",
-      titleHighlight: "Certificaciones",
-      subtitle: "Preparación académica en Inteligencia Artificial y Tecnologías de la Información junto con hackathons internacionales.",
-      degreesTitle: "Preparación Académica",
-      certificationsTitle: "Hackathons y Certificaciones",
+      sectionTag: "FORMACIÓN ACADÉMICA Y LOGROS",
+      title: "Educación y",
+      titleHighlight: "Reconocimientos",
+      subtitle: "Expedientes universitarios oficiales verificados, premios en banca regulada y hackathons globales en IA y Web3.",
+      degreesTitle: "Títulos Académicos",
+      certificationsTitle: "Premios, Hackathons y Certificaciones",
       degrees: [
         {
           id: "viu-master",
-          degree: "Maestría en Inteligencia Artificial",
+          degree: "Máster Universitario en Inteligencia Artificial (60 ECTS)",
           institution: "Universidad Internacional de Valencia (VIU)",
           location: "Online",
-          period: "Junio 2026 – Actualidad",
-          description: "Especialización en algoritmos avanzados de IA, modelos de aprendizaje automático, redes neuronales y aplicaciones de sistemas inteligentes.",
-          tag: "Maestría"
+          period: "Abr 2026 – Actualidad (Previsto 2027)",
+          description:
+            "Edición oficial 2026-27-ABR — Escuela Superior de Ingeniería, Ciencia y Tecnología. 18/60 ECTS superados; Trabajo Fin de Máster (TFM, 12 ECTS) en curso.",
+          tag: "Máster (En Curso)",
+          metrics: [
+            "Media ponderada: 8,87 / 10",
+            "Matemáticas para IA: 9,6 / 10",
+            "Algoritmos de Optimización: 9,3 / 10",
+            "Razonamiento Aproximado: 7,7 / 10",
+          ],
         },
         {
           id: "uleam-bachelor",
-          degree: "Tecnologías de la Información",
+          degree: "Ingeniería en Tecnologías de la Información",
           institution: "Universidad Laica Eloy Alfaro de Manabí (ULEAM)",
           location: "Manta, Ecuador",
-          period: "2021 – Febrero 2026",
-          description: "Ingeniería de software, sistemas distribuidos, arquitectura de bases de datos, redes y computación aplicada.",
-          tag: "Grado Universitario"
+          period: "2021 – Mar 2026",
+          description:
+            "Título oficial de Ingeniero en Tecnologías de la Información (estudios finalizados en feb 2026; expedido el 16 mar 2026). Formación en sistemas distribuidos, ingeniería de software, bases de datos, redes e IA.",
+          tag: "Título de Grado",
+          metrics: [
+            "45 / 45 Asignaturas Aprobadas (100%)",
+            "Trabajo Escrito: 10 / 10",
+            "Sustentación Oral: 10 / 10",
+          ],
         },
         {
           id: "manta-highschool",
@@ -795,238 +1117,436 @@ export const translations: Record<Language, TranslationContent> = {
           institution: "Unidad Educativa Fiscal Manta",
           location: "Manta, Ecuador",
           period: "2015 – 2021",
-          description: "Bases sólidas en sistemas informáticos, lógica de programación, administración de bases de datos y mantenimiento de computadoras.",
-          tag: "Bachillerato"
-        }
+          description:
+            "Bases en sistemas informáticos, lógica de programación, administración de bases de datos y mantenimiento de hardware.",
+          tag: "Bachillerato",
+        },
       ],
       certifications: [
         {
-          title: "Participante Sui Overflow Hackathon 2026",
-          issuer: "Sui Foundation • Track Entretenimiento (Cardjoybday & DeepUrge)",
-          date: "2026",
-          type: "hackathon"
+          title: "2.º Lugar — HackIAthon Banco Guayaquil 2026",
+          issuer: "Gran Final • Grupo 05 AI Engineer (48 de 692 postulantes) • Microsoft, ESPOL, VIAMATICA, Kruger, Telconet",
+          date: "Oct 2026",
+          type: "award",
         },
         {
-          title: "Participante ETH Lima Hackathon 2026",
+          title: "Supabase Builder Day Manta",
+          issuer: "Evento global en 14 ciudades (90 min) • Showcase de YetiPure",
+          date: "Dic 2026",
+          type: "hackathon",
+        },
+        {
+          title: "CLAY Hackathon III",
+          issuer: "YetiPure — Proof of Purity (Sui Move 2024 + Walrus)",
+          date: "Dic 2026",
+          type: "hackathon",
+        },
+        {
+          title: "Colosseum Hackathon (Solana)",
+          issuer: "Nodus — Capa de datos privada zero-custody (Solana Devnet + Walrus)",
+          date: "Oct 2026",
+          type: "hackathon",
+        },
+        {
+          title: "ETH Lima Hackathon 2026",
           issuer: "Ethereum Lima • Arbitrum Advanced Track (Lexius Pay)",
-          date: "2026",
-          type: "hackathon"
+          date: "Ago 2026",
+          type: "hackathon",
         },
         {
-          title: "XGBoost Algorithm Specialist",
+          title: "Sui Overflow Hackathon 2026",
+          issuer: "Sui Foundation • Track Entretenimiento (Cardjoybday & DeepUrge)",
+          date: "May 2026",
+          type: "hackathon",
+        },
+        {
+          title: "XGBoost y Reglas de Asociación Apriori",
           issuer: "Great Learning Academy",
           date: "Certificado",
-          type: "certification"
+          type: "certification",
         },
         {
           title: "Certificación de Inglés Avanzado C1",
           issuer: "Oxford Institute",
           date: "Fluido C1",
-          type: "language"
-        }
-      ]
+          type: "language",
+        },
+      ],
     },
     projects: {
-      sectionTag: "PORTAFOLIO & CÓDIGO ABIERTO",
+      sectionTag: "REPOSITORIOS PÚBLICOS & CÓDIGO ABIERTO",
       title: "Proyectos",
       titleHighlight: "Destacados",
-      subtitle: "Librerías de código abierto en Go, protocolos de IoT industrial, dApps en Sui y Arbitrum, y plataformas de IA en producción.",
+      subtitle: "Proyectos públicos verificados en Web3 (Sui, Walrus, Solana, Arbitrum), IA agéntica y clínica, y 5 librerías Go activas en pkg.go.dev.",
       filterAll: "Todos",
-      filterWeb3: "Sui & Web3",
-      filterAI: "IA & ML",
-      filterBackend: "Backend & Sistemas",
-      viewGithub: "Ver Perfil de GitHub",
-      liveDemo: "Ver dApp",
+      filterWeb3: "Web3 & Chains",
+      filterAI: "IA Agéntica & ML",
+      filterBackend: "Go & IoT Industrial",
+      viewGithub: "Perfil de GitHub",
+      liveDemo: "Ver App",
+      showcaseLabel: "Builder Day",
+      demoVideo: "Video Demo",
       sourceCode: "Código Fuente",
       packageRegistry: "pkg.go.dev",
+      goStripTitle: "Librerías Go Publicadas en pkg.go.dev",
+      goStripSubtitle: "5 módulos Go activos con licencia MIT — haz clic para ver documentación",
+      goPackages: [
+        {
+          name: "sri-ec",
+          summary: "Facturación electrónica SRI, transcodificación PKCS#12 RC2, XAdES-BES y SOAP",
+          tag: "3★ • Criptografía",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/sri-ec",
+        },
+        {
+          name: "sma-modbus-go",
+          summary: "Cliente Modbus TCP sin dependencias y demonio SSE para inversores solares SMA",
+          tag: "Solar • Puerto 502",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/sma-modbus-go",
+        },
+        {
+          name: "go-modbus-softregis",
+          summary: "Modbus RTU Función 0x14 ring-buffer y watchdog deadman para cámaras frías",
+          tag: "RTU • Industrial",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/go-modbus-softregis",
+        },
+        {
+          name: "go-tracksolidpro",
+          summary: "SDK thread-safe para Tracksolid Pro v2.7.14 GPS y video dashcams JC261/JC400",
+          tag: "Flotas • OAuth2",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/go-tracksolidpro",
+        },
+        {
+          name: "mailai",
+          summary: "IMAP solo lectura (PEEK) → digest con LLM compatible OpenAI y visión",
+          tag: "IMAP • LLM",
+          pkgUrl: "https://pkg.go.dev/github.com/samuelcampozano/mailai",
+        },
+      ],
       items: [
         {
-          id: "sma-modbus-go",
-          title: "sma-modbus-go",
-          category: "IoT Industrial & Librería en Go",
-          categoryKey: "backend",
-          tagline: "Cliente Modbus TCP en Go y Demonio SSE en Tiempo Real para Inversores Solares SMA",
-          description: "Desarrollé una librería en Go y demonio de streaming en tiempo real (Server-Sent Events) de grado industrial para SMA Data Manager M (ennexOS) e inversores fotovoltaicos sobre Modbus TCP. Incluye decodificación Big-Endian (S32/U32/U64), filtrado de centinelas/NaN y enrutamiento por Unit ID.",
-          stats: ["Protocolo Modbus TCP", "Streaming SSE en Vivo", "Decodificador S32/U32/U64", "Enrutamiento SMA"],
-          tech: ["Go (Golang)", "Modbus TCP", "IoT Industrial", "Server-Sent Events (SSE)", "Telemetría Hardware", "API REST"],
+          id: "yetipure",
+          title: "YetiPure — Proof of Purity",
+          category: "App Sui Move 2024 & Walrus",
+          categoryKey: "web3",
+          tagline: "Feed Global por el Agua Limpia con Verificación Independiente SHA-256, Sui y Walrus",
+          event: "CLAY Hackathon III & Supabase Builder Day Manta (Dic 2026)",
+          description:
+            "Plataforma comunitaria en 8 idiomas (EN/ES/FR/PT/DE/JA/KO/ZH) con piloto en Manta, Ecuador (10 actos reales, 23 comentarios, 10/10 anclajes en Sui Testnet). Construida con YetiBadge soulbound en Move 2024, SuiGrpcClient + SuiGraphQLClient, verificación de alias, auditoría post-cuántica, pruebas Walrus, Supabase RLS/Realtime y datos abiertos CSV/JSON.",
+          stats: ["10/10 Anclajes Sui Testnet", "8 Idiomas Soportados", "Checks Post-Cuánticos", "Supabase RLS + Realtime"],
+          tech: ["TypeScript", "Sui Move 2024", "Walrus", "Sui gRPC/GraphQL", "Supabase", "Open Data CSV/JSON"],
           links: {
-            pkg: "https://pkg.go.dev/github.com/samuelcampozano/sma-modbus-go",
-            github: "https://github.com/samuelcampozano/sma-modbus-go"
+            demo: "https://samuelcampozano.github.io/THE-YETI-app/",
+            showcase: "https://supabase.com/builderday/city/manta/p/yetipure",
+            github: "https://github.com/samuelcampozano/THE-YETI-app",
           },
-          featured: true
+          featured: true,
+        },
+        {
+          id: "nodus",
+          title: "Nodus",
+          category: "Capa de Datos Privada Zero-Custody",
+          categoryKey: "web3",
+          tagline: "Bóveda Cifrada en Cliente sobre Walrus Testnet con RBAC Anchor en Solana Devnet",
+          event: "Colosseum Hackathon (Solana · Sep–Oct 2026)",
+          description:
+            "Plano de control y API zero-custody donde el cliente cifra antes de subir y conserva la clave. Walrus guarda solo texto cifrado mientras PDAs de Solana Devnet + SIWS prueban organización y rol. Incluye sobres ECDH P-256, revocación que bloquea lecturas futuras, aislamiento multi-tenant PostgreSQL, API keys con scopes, idempotencia, OpenAPI y nodus-vault/sdk.",
+          stats: ["Cifrado Zero-Custody", "Solana Anchor PDAs + SIWS", "Sobres ECDH P-256", "OpenAPI + Docker"],
+          tech: ["Solana", "Anchor", "Walrus", "Sui", "PostgreSQL", "OpenAPI", "TypeScript", "Docker"],
+          stars: 2,
+          links: {
+            github: "https://github.com/samuelcampozano/nodus",
+          },
+          featured: true,
+        },
+        {
+          id: "viernes-gym-erp",
+          title: "Viernes Gym ERP",
+          category: "ERP Nativo de Agentes WebMCP",
+          categoryKey: "ai",
+          tagline: "Operaciones Autónomas de Gimnasio y Plano Táctico 2D vía WebMCP",
+          event: "OpenAI WebMCP Challenge (Ago–Sep 2026)",
+          description:
+            "Convierte la gestión de gimnasios en un espacio nativo de agentes mediante document.modelContext.registerTool. Los agentes manipulan directamente el estado tipado en memoria sobre un plano 2D de 5 zonas, agenda de clases, radar de retención y telemetría en vivo.",
+          stats: ["WebMCP registerTool", "Plano Táctico 2D", "Agenda & Retención", "Next.js 15 + React 19"],
+          tech: ["Next.js 15", "React 19", "TypeScript", "WebMCP", "TailwindCSS"],
+          links: {
+            demo: "https://viernes-gym-erp.vercel.app",
+            github: "https://github.com/samuelcampozano/viernes-gym-erp",
+          },
+          featured: true,
         },
         {
           id: "sri-ec",
           title: "sri-ec",
-          category: "Librería en Go de Código Abierto",
+          category: "Librería Go de Código Abierto",
           categoryKey: "backend",
-          tagline: "Librería en Go de Alto Rendimiento para Facturación Electrónica SRI y Criptografía en Ecuador",
-          description: "Desarrollé una librería en Go para producción que soluciona la incompatibilidad OpenSSL mediante transcodificación PKCS#12 a RC2 Legacy, firma digital XAdES-BES XML DSig, algoritmo Módulo 11 y cliente SOAP nativo del SRI.",
-          stats: ["Transcodificador PKCS#12", "Firma XAdES-BES", "Validador Módulo 11", "Cliente SOAP"],
-          tech: ["Go", "Criptografía", "PKCS#12", "XML DSig", "OpenSSL Legacy", "SOAP"],
+          tagline: "Facturación Electrónica SRI Ecuador, Transcodificación PKCS#12 RC2 y Firma XAdES-BES",
+          description:
+            "Librería Go lista para producción que resuelve incompatibilidades legacy de OpenSSL tras una fachada unificada: transcodificación automática PKCS#12 a RC2 Legacy, firma XAdES-BES para 6 comprobantes (01–07), claves de 49 dígitos Módulo 11 sin asignaciones y cliente SOAP 1.1 nativo.",
+          stats: ["PKCS#12 Legacy RC2", "XAdES-BES (01–07)", "Módulo 11 (49 dígitos)", "Cliente SOAP Nativo"],
+          tech: ["Go", "Criptografía", "PKCS#12", "XML DSig", "SOAP 1.1", "OpenSSL Legacy"],
+          stars: 3,
           links: {
             pkg: "https://pkg.go.dev/github.com/samuelcampozano/sri-ec",
-            github: "https://github.com/samuelcampozano/sri-ec"
+            github: "https://github.com/samuelcampozano/sri-ec",
           },
-          featured: true
-        },
-        {
-          id: "cardjoybday",
-          title: "Cardjoybday",
-          category: "dApp Descentralizada con IA",
-          categoryKey: "web3",
-          tagline: "dApp Colaborativa de Collages de Cumpleaños sobre Sui con Almacenamiento Walrus",
-          event: "Sui Overflow Hackathon 2026 (Track Entretenimiento)",
-          description: "Diseñé y construí una interfaz modular Web3 en Next.js 14, TypeScript y TailwindCSS para la creación colaborativa de tarjetas generadas con IA. Integré Sui dApp Kit y almacenamiento descentralizado en Walrus junto con pipelines de IA generativa para firma de felicitaciones on-chain y persistencia de activos.",
-          stats: ["Sui Overflow 2026", "Walrus Storage", "Sui dApp Kit", "IA Generativa"],
-          tech: ["Next.js 14", "TypeScript", "TailwindCSS", "Sui dApp Kit", "Walrus", "GenAI"],
-          links: {
-            demo: "https://cardjoybday.com",
-            github: "https://github.com/samuelcampozano/cardjoybday"
-          },
-          featured: true
+          featured: true,
         },
         {
           id: "lexius-pay",
           title: "Lexius Pay",
-          category: "Protocolo de Custodia P2P & Mediación IA",
+          category: "Custodia P2P & Oráculo IA",
           categoryKey: "web3",
-          tagline: "Protocolo de Custodia P2P Descentralizado y Mediación con IA en Arbitrum Stylus",
-          event: "ETH Lima Hackathon 2026 – Arbitrum Advanced Track",
-          description: "Arquitecturé contratos inteligentes de custodia P2P en Rust (WASM) sobre Arbitrum Sepolia; implementé verificación de firmas ECDSA en cadena (ecrecover) para validar dictámenes de oráculo IA GPT-4o Vision, con GCP Cloud Run y Privy SDK.",
-          stats: ["Arbitrum Stylus (Rust)", "Oráculo GPT-4o Vision", "ECDSA ecrecover", "Privy Passkeys"],
-          tech: ["Rust (WASM)", "Arbitrum Stylus", "GPT-4o Vision", "GCP Cloud Run", "Privy SDK", "Viem/Wagmi", "Docker"],
+          tagline: "Escrow en Rust WASM sobre Arbitrum Stylus con Veredicto GPT-4o Vision Verificado por ECDSA",
+          event: "ETH Lima Hackathon 2026 • Arbitrum Advanced",
+          description:
+            "Smart contracts de custodia P2P en Rust (#![no_std]) WASM sobre Arbitrum Sepolia con verificación ecrecover ECDSA en cadena para dictámenes de GPT-4o Vision. Integrado con GCP Cloud Run, Secret Manager, Privy Passkeys, Viem/Wagmi y CI/CD en GitHub Actions.",
+          stats: ["Arbitrum Stylus (Rust)", "ECDSA ecrecover", "Oráculo GPT-4o Vision", "Privy Passkeys"],
+          tech: ["Rust WASM", "Arbitrum Stylus", "GPT-4o Vision", "GCP Cloud Run", "Privy SDK", "Viem/Wagmi"],
           links: {
-            github: "https://github.com/samuelcampozano/lexius-pay"
+            github: "https://github.com/samuelcampozano/lexius-pay",
           },
-          featured: true
+        },
+        {
+          id: "cardjoybday",
+          title: "Cardjoybday",
+          category: "dApp Colaborativa IA + Web3",
+          categoryKey: "web3",
+          tagline: "Tarjetas de Cumpleaños On-Chain con Sui, Walrus y FLUX.1",
+          event: "Sui Overflow Hackathon 2026 • Entretenimiento",
+          description:
+            "Amigos firman dedicatorias en un objeto compartido de Sui Move 2024.beta; al finalizar, se genera una tarjeta compuesta con IA (FLUX.1-schnell) fijada permanentemente en Walrus Testnet y sellada para el destinatario en cadena. Desplegado en Cloud Run.",
+          stats: ["Move 2024.beta", "Fijación en Walrus", "GenAI FLUX.1-schnell", "Sui dApp Kit"],
+          tech: ["Next.js 14", "TypeScript", "@mysten/sui", "Move", "Walrus", "Cloud Run"],
+          links: {
+            github: "https://github.com/samuelcampozano/cardjoybday",
+          },
         },
         {
           id: "deepurge",
           title: "DeepUrge AutoClean Agent",
-          category: "Agente Autónomo & Web3",
+          category: "Agente Autónomo & Walrus",
           categoryKey: "web3",
-          tagline: "Agente Autónomo de Organización de Archivos y Auditoría Inmutable en Walrus sobre Sui",
-          event: "Sui Overflow Hackathon 2026",
-          description: "Desarrollé un agente de escritorio autónomo para Windows que categoriza y organiza archivos locales, registrando auditorías inmutables en el almacenamiento descentralizado Walrus sobre la red Sui.",
-          stats: ["Agente Autónomo", "Auditorías Walrus", "Integración Sui", "Automatización Desktop"],
-          tech: ["Python", "Protocolo Walrus", "Red Sui", "Automatización", "Criptografía"],
+          tagline: "Agente Windows de Organización con OCR y Auditoría Inmutable en Walrus",
+          event: "x OpenClaw / Sui Agent Hackathon 2026",
+          description:
+            "Agente autónomo de escritorio que monitorea carpetas con Watchdog, clasifica archivos por OCR y metadatos, guarda respaldos cifrados en una bóveda Walrus y ancla pruebas de integridad en Sui Testnet.",
+          stats: ["Watchdog + OCR", "Bóveda Walrus", "Anclaje en Sui", "Demo de 1 Minuto"],
+          tech: ["Python", "Walrus", "Sui Testnet", "OCR", "Automatización Desktop"],
           links: {
-            github: "https://github.com/samuelcampozano/deepurge-autoclean-agent"
+            video: "https://youtu.be/6JnrVI59Hbc",
+            github: "https://github.com/samuelcampozano/deepurge-autoclean-agent",
           },
-          featured: false
+        },
+        {
+          id: "suiloyal",
+          title: "SuiLoyal",
+          category: "Plataforma de Lealtad Descentralizada",
+          categoryKey: "web3",
+          tagline: "Contratos Sui Move de Doble Módulo para Recompensas Multi-Comercio (v1.7.1)",
+          description:
+            "Plataforma de lealtad que aprovecha el modelo de objetos de Sui para puntos propios del usuario, niveles Bronze a Platinum, cupones NFT, transferencias P2P y analítica en tiempo real desplegada en Sui Devnet.",
+          stats: ["Move Doble Módulo", "Sui Devnet Live", "Cupones NFT", "Analítica Comercial"],
+          tech: ["Sui Move", "TypeScript", "React", "TailwindCSS", "Web3"],
+          stars: 2,
+          links: {
+            github: "https://github.com/samuelcampozano/SuiLoyal-Decentralized-Loyalty-Platform",
+          },
+        },
+        {
+          id: "academic-early-warning",
+          title: "Academic Early Warning (SAT)",
+          category: "Tesis ML / TFG (20/20)",
+          categoryKey: "ai",
+          tagline: "Trabajo de Fin de Grado ULEAM — Predicción de Barreras Socioeconómicas Estudiantiles",
+          event: "Defensa de Tesis ULEAM • Calificación 20/20",
+          description:
+            "Plataforma full-stack de minería de datos educativa sobre 47 variables socioeconómicas sin fuga de datos. Construida en Python/Flask, React 18, TypeScript, Recharts y Supabase/PostgreSQL. La versión final priorizó un Recall de 92,2 % con Regresión Logística interpretable, XGBoost y Apriori.",
+          stats: ["Tesis: 20/20", "Recall 92,2 % (TFG)", "47 Variables Socioec.", "Flask + React + Supabase"],
+          tech: ["Python", "Flask", "React 18", "TypeScript", "Supabase", "XGBoost", "Apriori"],
+          stars: 2,
+          links: {
+            github: "https://github.com/samuelcampozano/Academic-Early-Warning-System",
+          },
         },
         {
           id: "neuro-risk-logic",
           title: "NeuroRiskLogic",
-          category: "Plataforma de Evaluación Neurológica con IA",
+          category: "IA Clínica & MLOps",
           categoryKey: "ai",
-          tagline: "Plataforma de IA para Evaluación de Riesgo en Trastornos del Neurodesarrollo",
-          description: "Modelos de evaluación de riesgo con explicabilidad clínica (XAI), API RESTful con FastAPI y JWT, pipelines MLOps automatizados con telemetría Prometheus/Grafana y CI/CD en GitHub Actions.",
-          stats: ["IA Explicable Clínica", "FastAPI + JWT", "Prometheus & Grafana", "MLOps CI/CD"],
-          tech: ["Python", "FastAPI", "scikit-learn", "XGBoost", "Docker", "Prometheus", "Grafana"],
+          tagline: "API Interpretable de Evaluación de Riesgo sobre 18 Factores Clínicos",
+          description:
+            "Plataforma clínica con Random Forest, endpoints FastAPI protegidos con JWT, PostgreSQL, reentrenamiento dinámico, escaneo de seguridad Bandit, Docker multi-etapa, CI/CD en GitHub Actions y observabilidad Prometheus/Grafana.",
+          stats: ["18 Factores Clínicos", "FastAPI + JWT", "Bandit + CI/CD", "Prometheus & Grafana"],
+          tech: ["Python", "FastAPI", "scikit-learn", "PostgreSQL", "Docker", "Prometheus", "Grafana"],
           links: {
-            github: "https://github.com/samuelcampozano/neuro-risk-logic"
+            github: "https://github.com/samuelcampozano/neuro-risk-logic",
           },
-          featured: false
-        }
-      ]
+        },
+        {
+          id: "mailai",
+          title: "mailai",
+          category: "Librería Go • Correo & LLM",
+          categoryKey: "backend",
+          tagline: "IMAP Solo Lectura (PEEK) → Digest con LLM Compatible OpenAI y Visión",
+          description:
+            "Librería Go sin escritura que abre buzones en solo lectura con IMAP PEEK para nunca marcar mensajes como leídos. Decodifica MIME, quoted-printable/base64, RFC 2047, extrae texto de PDFs, cambia automáticamente a modelo de visión para imágenes y soporta chat multi-turno con DeepSeek, OpenAI, Ollama y vLLM.",
+          stats: ["Garantía PEEK", "Extracción de PDFs", "Cambio a Visión", "Chat Multi-Turno"],
+          tech: ["Go", "IMAP", "API Compatible OpenAI", "PDF Parsing", "LLMs Visión"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/mailai",
+            github: "https://github.com/samuelcampozano/mailai",
+          },
+        },
+        {
+          id: "sma-modbus-go",
+          title: "sma-modbus-go",
+          category: "IoT Industrial • Energía Solar",
+          categoryKey: "backend",
+          tagline: "Cliente Modbus TCP sin Dependencias y Demonio SSE para Inversores SMA",
+          description:
+            "Cliente en librería estándar de Go (~8 MB) y demonio HTTP/SSE para inversores SMA Sunny Highpower y Data Manager M (ennexOS) por puerto 502. Decodifica Big-Endian S32/U32/U64, filtra centinelas NaN, enruta por Unit ID e incluye panel HTML5 embebido.",
+          stats: ["Cero Dependencias", "Streaming SSE", "Decodificador 32/64-bit", "Panel Embebido"],
+          tech: ["Go", "Modbus TCP", "SCADA Solar", "SSE", "API REST"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/sma-modbus-go",
+            github: "https://github.com/samuelcampozano/sma-modbus-go",
+          },
+        },
+        {
+          id: "go-modbus-softregis",
+          title: "go-modbus-softregis",
+          category: "IoT Industrial • Refrigeración",
+          categoryKey: "backend",
+          tagline: "Recuperación Ring-Buffer Modbus RTU Función 0x14 y Watchdog Deadman en Go",
+          description:
+            "Paquete de telemetría para refrigeración industrial que evita bloqueos USB-RS485 con lecturas Modbus RTU asíncronas con deadline, Función 0x14 (Read File Record), CRC-16, decodificación de temperaturas bajo cero en complemento a dos y watchdog de vida.",
+          stats: ["Modbus Func 0x14", "Temp. Bajo Cero", "Watchdog Anti-Bloqueo", "Sync Ring-Buffer"],
+          tech: ["Go", "Modbus RTU", "Serial RS485", "CRC-16", "Watchdog"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/go-modbus-softregis",
+            github: "https://github.com/samuelcampozano/go-modbus-softregis",
+          },
+        },
+        {
+          id: "go-tracksolidpro",
+          title: "go-tracksolidpro",
+          category: "SDK Go • Telemática Vehicular",
+          categoryKey: "backend",
+          tagline: "SDK Go Thread-Safe para Jimi IoT / Tracksolid Pro Open API v2.7.14",
+          description:
+            "SDK en librería estándar de Go para flotas GPS y video dashcams JC261/JC400. Incluye caché/renovación OAuth2 thread-safe, firma alfabética MD5/HMAC, URLs de streaming RTMP, geocercas CRUD, reportes de kilometraje y comandos remotos de motor.",
+          stats: ["Stdlib Pura Go", "Caché OAuth2", "Video JC261/JC400", "Geocercas y Control"],
+          tech: ["Go", "OAuth2", "MD5/HMAC", "Video Telemática", "API GPS Flotas"],
+          links: {
+            pkg: "https://pkg.go.dev/github.com/samuelcampozano/go-tracksolidpro",
+            github: "https://github.com/samuelcampozano/go-tracksolidpro",
+          },
+        },
+      ],
     },
     skills: {
       sectionTag: "ARSENAL TÉCNICO",
-      title: "Destrezas &",
+      title: "Destrezas y",
       titleHighlight: "Habilidades Técnicas",
-      subtitle: "Un conjunto de herramientas de alto rendimiento que abarca programación de sistemas, IoT industrial, IA aplicada, protocolos descentralizados e infraestructura en la nube.",
+      subtitle: "Stack probado en producción que abarca IA agéntica regulada, criptografía Web3, sistemas industriales en Go y nube.",
       categories: [
         {
-          title: "Ciencia de Datos & IA / ML",
+          title: "IA Agéntica, LLMs e IA Responsable",
           icon: "Brain",
           skills: [
-            "Pandas", "NumPy", "scikit-learn", "Matplotlib", "Seaborn", "Plotly",
-            "ML Supervisado / No Supervisado", "Random Forest", "XGBoost", "SVM", "K-Means",
-            "DBSCAN", "Algoritmos Apriori (Asociación)", "Pipelines ETL", "PCA & t-SNE",
-            "Series Temporales", "MLOps", "IA Explicable (XAI)", "Métricas AUC-ROC, Recall y F1"
-          ]
+            "Microsoft Foundry", "Azure OpenAI", "Azure AI Content Safety", "Function Calling",
+            "Prompt Shields & Guardrails", "Human-in-the-Loop", "Privacidad LOPDP", "WebMCP",
+            "RAG", "GPT-4o Vision", "DeepSeek / Ollama / vLLM", "FLUX.1 GenAI", "MLOps",
+          ],
         },
         {
-          title: "Blockchain & Ecosistemas Web3",
+          title: "Blockchain y Ecosistemas Web3",
           icon: "Blocks",
           skills: [
-            "Sui Network", "Lenguaje Move", "Sui dApp Kit", "Almacenamiento Walrus",
-            "Rust (WASM, #![no_std])", "Arbitrum Stylus", "Smart Contracts", "Protocolos DeFi",
-            "Tokenización", "zkLogin", "Privy SDK (Passkeys)", "Viem / Wagmi", "Criptografía ECDSA"
-          ]
+            "Sui Move 2024", "SuiGrpcClient / GraphQL", "Walrus Storage", "Sui dApp Kit",
+            "Solana (SIWS, Anchor PDAs)", "Rust (WASM, #![no_std])", "Arbitrum Stylus",
+            "zkLogin", "Privy Passkeys", "Viem / Wagmi", "Checks Post-Cuánticos",
+          ],
         },
         {
-          title: "Backend, Sistemas & IoT Industrial",
+          title: "Backend, Go e IoT Industrial",
           icon: "Server",
           skills: [
-            "Go (Golang)", "Protocolo Modbus TCP", "IoT Industrial & SCADA", "Server-Sent Events (SSE)",
-            "Python (FastAPI, Flask)", "Node.js (Express)", "APIs RESTful", "Autenticación JWT",
-            "OAuth2", "PKCS#12 & Criptografía", "Firma XAdES-BES XML DSig", "Servicios Web SOAP",
-            "Arquitectura de Microservicios"
-          ]
+            "Go (Golang)", "Modbus TCP / RTU", "Función 0x14", "SCADA Solar SMA",
+            "SDK Tracksolid Pro", "Server-Sent Events (SSE)", "IMAP (PEEK)",
+            "Python (FastAPI, Flask)", "Node.js (Express)", "REST & OpenAPI", "SOAP 1.1", "JWT / OAuth2",
+          ],
         },
         {
-          title: "Frontend & Web Moderna",
+          title: "Frontend y Web Moderna",
           icon: "Layout",
           skills: [
-            "React", "Next.js 14/15/16", "TypeScript", "TailwindCSS",
-            "Diseño Web Responsivo", "Framer Motion", "Redux", "Context API"
-          ]
+            "React 18/19", "Next.js 14/15/16", "TypeScript", "JavaScript (ES6+)",
+            "TailwindCSS", "Framer Motion", "Recharts", "Diseño Responsivo", "i18n (8 Idiomas)",
+          ],
         },
         {
-          title: "Bases de Datos & Almacenamiento",
+          title: "Ciencia de Datos, ML y Bases de Datos",
           icon: "Database",
           skills: [
-            "PostgreSQL", "MySQL", "MongoDB", "Prisma ORM", "SQLAlchemy",
-            "Optimización de Consultas", "Diseño de Bases de Datos Relacionales"
-          ]
+            "PostgreSQL", "Supabase (RLS, Realtime)", "MySQL", "MongoDB", "SQLAlchemy / Prisma",
+            "pandas y NumPy", "scikit-learn", "XGBoost", "Random Forest", "Reglas Apriori",
+            "Recall / AUC-ROC", "Pipelines ETL", "IA Explicable (XAI)",
+          ],
         },
         {
-          title: "DevOps, Cloud & Observabilidad",
+          title: "DevOps, Nube y Seguridad",
           icon: "Cloud",
           skills: [
-            "Docker", "Docker Compose", "CI/CD (GitHub Actions)", "Git", "GCP Cloud Run",
-            "GCP Secret Manager", "Prometheus", "Grafana", "Logging Estructurado", "Conceptos AWS/Azure"
-          ]
-        }
-      ]
+            "Docker & Compose", "GitHub Actions CI/CD", "Azure DevOps", "GCP Cloud Run",
+            "GCP Secret Manager", "Microsoft Entra ID", "Prometheus & Grafana", "Bandit",
+            "AES-256-GCM", "ECDH P-256", "ECDSA ecrecover", "PKCS#12 / XAdES-BES",
+          ],
+        },
+      ],
     },
     contact: {
       sectionTag: "COLABOREMOS",
       title: "Construyamos Algo",
       titleHighlight: "Extraordinario",
-      subtitle: "¿Interesado en colaborar en sistemas de IoT industrial, plataformas de IA, aplicaciones descentralizadas en Sui/Web3 o arquitectura de software empresarial? Hablemos.",
+      subtitle: "¿Buscas un AI Engineer, Blockchain Developer o Software Architect — o colaborar en sistemas Go/IoT y Web3? Escríbeme directamente.",
       infoTitle: "Canales Directos",
       emailLabel: "Correo Electrónico",
       phoneLabel: "Teléfono / WhatsApp",
       locationLabel: "Ubicación",
-      availabilityLabel: "Disponibilidad",
+      availabilityTitle: "Disponible para Oportunidades",
+      availabilityNote: "Abierto a roles remotos globales (tiempo completo o parcial), consultoría IA/Web3 y arquitectura de sistemas en Go.",
+      cvTracksTitle: "Descargar CV por Especialidad (PDF):",
+      cvTracks: [
+        { label: "General (ES)", href: "/Samuel_Campozano_Lopez_CV_Espanol.pdf" },
+        { label: "Web3 (ES)", href: "/Samuel_Campozano_Lopez_CV_Web3_Espanol.pdf" },
+        { label: "Datos & IA (ES)", href: "/Samuel_Campozano_Lopez_CV_Data_Analytics_Espanol.pdf" },
+      ],
       form: {
         nameLabel: "Tu Nombre",
-        namePlaceholder: "Juan Pérez",
+        namePlaceholder: "Ana Pérez",
         emailLabel: "Tu Correo Electrónico",
-        emailPlaceholder: "juan@ejemplo.com",
+        emailPlaceholder: "ana@empresa.com",
         subjectLabel: "Asunto",
-        subjectPlaceholder: "IoT Industrial / Arquitectura Web3 / Proyecto IA",
+        subjectPlaceholder: "AI Engineer / Protocolo Web3 / Arquitectura Go",
         messageLabel: "Mensaje",
-        messagePlaceholder: "Cuéntame sobre tu proyecto, objetivos o consulta...",
-        submitBtn: "Enviar Mensaje",
-        submitting: "Enviando Mensaje...",
-        successMessage: "¡Gracias! Tu mensaje ha sido preparado.",
-        errorMessage: "Ocurrió un error. Por favor inténtalo de nuevo o escribe directamente por email.",
+        messagePlaceholder: "Cuéntame sobre el rol, proyecto o consulta...",
+        submitBtn: "Abrir Borrador de Correo",
+        submitting: "Preparando Borrador...",
+        successMessage: "¡Borrador abierto en tu correo!",
+        mailtoNote: "Abre tu cliente de correo predeterminado dirigido a samuelco860@gmail.com.",
         nameRequired: "Por favor ingresa tu nombre",
         emailRequired: "Por favor ingresa tu correo electrónico",
         emailInvalid: "Por favor ingresa un correo válido",
         subjectRequired: "Por favor ingresa un asunto",
         messageRequired: "Por favor ingresa tu mensaje",
-      }
+      },
     },
     footer: {
       rights: "Todos los derechos reservados.",
-      builtWith: "Diseñado con Next.js, TypeScript, TailwindCSS y Framer Motion • Emulando la Estética de Sui",
+      builtWith: "Construido con Next.js 16, TypeScript, Tailwind CSS v4 y Framer Motion • Estética Inspirada en Sui",
       backToTop: "Volver arriba",
-    }
-  }
+    },
+  },
 };
